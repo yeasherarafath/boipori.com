@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,7 +9,7 @@
 <?php session_start(); ?>
 
 <?php
-$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 
 if(isset($_POST['V_check']))
 			{
@@ -18,7 +17,7 @@ if(isset($_POST['V_check']))
 				$email = $_POST['email'];
 				$vc = $_POST['vvcc'];
 				$sql = "SELECT verification_code FROM `student_info` WHERE email = '$email'";
-			$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+			$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 			$result = mysqli_query($db, $sql);
 			$ok = mysqli_fetch_array($result);
 			if($ok['verification_code']==$vc)
@@ -51,10 +50,8 @@ if(isset($_POST['change_p']))
 		$updt = "UPDATE student_info SET password='$pass' WHERE email='$email'";
 		if(mysqli_query($db, $updt))
 		{
-			$_SESSION['status'] = "on";
-        $_SESSION['email'] = $_POST['email'];
 			echo "Password Updated";
-			header('Location:index.php');
+			//header('Location:index.php');
 		}
 
 	}

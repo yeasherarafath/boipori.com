@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css?family=B612&display=swap');
-
 hr{
 	border: 1px solid #e7e2e2;
 }
@@ -18,7 +16,7 @@ body{
   height: 100%;
 }
 #header{
-	background-color: #4267b2;
+	background-color: black;
 	color: white;
 	border: 1px solid white;
 	margin: 0px;
@@ -52,8 +50,6 @@ td{
 	background-color: #f9f9f9;
 	border: 1px solid #e7e2e2;
 	margin: 5px;
-	font-family: 'Titillium Web', sans-serif;
-
 
 }
 
@@ -103,19 +99,19 @@ input[type=ala]
 {
 	
 	width: 60%;
-	height: 40px;
+	height: 35px;
   box-sizing: border-box;
   border: 2px solid powderblue;
   border-radius: 4px;
   font-size: 16px;
   background-color: white;
   background-image: url('images/logo/search.png');
-  background-position: 3%;
+  background-position: right; 
   background-repeat: no-repeat;
   padding-left: 50px;
  
 }
-input[type=submit]
+input[type=submit]:not(.not):not(#not)
 {
 	padding:5px 15px; 
     background: lightgreen; 
@@ -170,7 +166,6 @@ input[type=connam]
   {
     width: 300px;
     height: 30%;
-    padding: 7px;
     background-color: lightgreen;
     font-family: arial;
     border-radius: 3px;
@@ -292,7 +287,7 @@ input[type=connam]
 {
     float:right;
     width:319px;
-    height:500px;
+    height: 500px;
 }
 hr
 {
@@ -301,6 +296,7 @@ hr
 #mindiv
 {
   height: 20px;
+  background-color: ;
   float: middle;
   border-right: 1px solid red;
   border-left: 1px solid red;
@@ -310,29 +306,27 @@ a:hover
 {
   font-size: 100%;
 }
-#ptmpay
-{
-  padding-left:100px;
-  display: inline;
-  float:right;
-  width:105px;
-}
-#atmpay
-{
-  
-  padding-left: 50px;
-  display: inline;
-  width : 70px;
-  float:right;
-
-}
 #ptm1
 {
-  padding-left:0;
-  padding-right:0;
+  padding-left:;
+  padding-right:;
   display: inline;
   float:left;
   width:600px;
   height: 900px
-    
+}
+#news
+{
+  padding-left: 100px;
+}
+.add-to-cart-btn1  {
+  background-color:#44c767;
+ 
+}
+.add-to-cart-btn1 :hover {
+  background-color:#5cbf2a;
+}
+.add-to-cart-btn1 :active {
+  position:relative;
+  top:1px;
 }

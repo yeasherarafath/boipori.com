@@ -16,16 +16,14 @@
                     $email = $_SESSION['email'];
                     echo "</span>
                          <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
-                        <a href = 'log_out.php' style = 'text-decoration: none; color: red;'>LogOut ($email)</a>
+                        <a href = 'log_out.php' style = 'text-decoration: none; color: white;'>LogOut ($email)</a>
                     </span>";
                 }
             ?>
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Statistics</title>
-	            <link rel="icon" type="image/png" sizes="16*16"  href="/images/logo/favicon.png">
-
+	<title>Books</title>
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 </head>
 <body>
@@ -34,13 +32,7 @@
 <?php if (!isset($_SESSION['status'])) 
 {
     echo '<div id="Admin_Errchk"><center><font color=black>You are Not Logged IN, You will be redirected with in <img src=images/logo/timer.gif width=2% height=2%> Sec</font></center></div>';
-    echo "<script>
-//Using setTimeout to execute a function after 5 seconds.
-
-   window.location.href= '/';
-
-</script>
-"; 
+    header('Refresh: 5;URL=index.php'); 
 }
 ?>
 
@@ -58,15 +50,8 @@
                                 }
                                 else
                                 {
-echo "<script>
-//Using setTimeout to execute a function after 5 seconds.
-setTimeout(function () {
-   //Redirect with JavaScript
-   window.location.href= '/';
-}, 000);
-</script>
-";
-echo '<div id="Admin_Errchk"><font color=black>You Are Not Admin<br>You Are Getting Logged Out and Redirect Within <img src=images/logo/timer.gif width=2% height=2%> Sec</font></div>';
+                                    header('Refresh: 5;URL=index.php');
+                echo '<div id="Admin_Errchk"><font color=black>You Are Not Admin<br>You Are Getting Logged Out and Redirect Within <img src=images/logo/timer.gif width=2% height=2%> Sec</font></div>';
                 unset($_SESSION['status']);
                                 unset($_SESSION['email']);
                                     
@@ -81,7 +66,7 @@ echo '<div id="Admin_Errchk"><font color=black>You Are Not Admin<br>You Are Gett
 $book =0;
 $all_book= 0;
 
-		$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "books");
+		$db = mysqli_connect("localhost", "id11408099_filmactionbd1", "filmactionbd@gmail.com", "id11408099_books");
 		$tables = ['computer_science', 'historical' , 'drama'];
 			foreach($tables as $values){
 				$sql = "SELECT count(bookid) as book FROM $values";
@@ -98,7 +83,7 @@ $all_book= 0;
 		?>
       <?php
       $user=0;
-              $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+              $db = mysqli_connect("localhost", "id11408099_filmactionbd","filmactionbd@gmail.com", "id11408099_users");
 
 $sql = "SELECT count(id) as users FROM student_info ";
 

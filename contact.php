@@ -1,9 +1,10 @@
 <?php session_start(); ?>
 <?php 
-if(isset(($_GET['book'])) and isset(($_GET['sub'])))
+if(isset(($_GET['book'])) and isset(($_GET['sub'])) )
 {
-  $book= $_GET["book"];
-  $sub = $_GET["sub"];
+  echo $book= $_GET["book"];
+  echo "string";
+  echo $sub = $_GET["sub"];
 }
 else
 {
@@ -11,16 +12,6 @@ else
   $sub = "Select Subject";
 }
 ?>
-	<?php 
-	    		if(isset($_SESSION['status'])){
-	        		if($_SESSION['status'] == "on"){
-	        			$email = $_SESSION['email'];
-	        						$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
-	    $sql = "SELECT * FROM `student_info` WHERE email = '$email'";
-	    $result = mysqli_query($db, $sql);
-	    $ok = mysqli_fetch_array($result);
-	        		}
-	    		}?>
 
 <!DOCTYPE html>
 <html>
@@ -49,13 +40,6 @@ else
           }
           else{
             $email = $_SESSION['email'];
-
-    $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
-
-        $sql = "SELECT * FROM student_info WHERE email = '$email'";
-        $result = mysqli_query($db, $sql);
-        $row = mysqli_fetch_array($result);
-    
             echo "</span>
                  <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
               <a href = 'log_out.php' style = 'text-decoration: none; color: white;'>LogOut ($email)</a>
@@ -68,8 +52,7 @@ else
 
             <span id = "ran_qac" style = "font-size: 13px; font-family: Segoe Script"></span>
           </form>
-        </div>  <font color="#968A8A" face="Quantico">
-
+        </div>  
         <?php 
           if(isset($_SESSION['status'])){
               if($_SESSION['status'] == "on"){
@@ -77,16 +60,17 @@ else
                 $admin = 'admin@boipori.com';
                 if($email!=$admin)
                 {
-                    $img = $ok['image_name'];
-                  echo "<a href = 'profile.php'><img src = 'images/users_images/$img' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'>
+                  echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'>
                   <li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li>
                   
                   <li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
                 }
                 else
                 {
-                    $img = $ok['image_name'];
-                  echo "<a href = 'profile.php'><img src = 'images/users_images/$img' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'admin_tool.php' style = 'color: white; text-decoration: none;'>Admin Tool</a></li></ul>";
+                  echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'>
+                                    <li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li>
+
+                  <a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
                 }
             }
           }
@@ -96,15 +80,26 @@ else
       </div>
 </form>
         </div>
-       </center> <center><div id="tst"><a href="mailto:support@projectya.cf" class="add-to-cart-btn">E-Mail ADDED support@projectya.cf
-</a> </center></div>
+<?php
+/*
+    $db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 
+        $sql = "SELECT * FROM student_info WHERE email = '$email'";
+        $result = mysqli_query($db, $sql);
+        $row = mysqli_fetch_array($result);
+      */    
 
+    ?>
 <?php 
                 if(isset($_SESSION['status'])){
                     if($_SESSION['status'] == "on"){
                         $email = $_SESSION['email'];
-                        $dbv = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+                        $dbv = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
+                        $db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
+
+        $sql = "SELECT * FROM student_info WHERE email = '$email'";
+        $result = mysqli_query($db, $sql);
+        $row = mysqli_fetch_array($result);
                     }
                 }?>
             <div id = "h1" style = "margin: 5px 0px 5px 0px;">
@@ -131,7 +126,7 @@ if(isset($_SESSION['status']))
                         <div id = "r2">Phone Number : <input type="number" value="<?php 
 if(isset($_SESSION['status']))
 {
-    echo "0".$row['phone_number'];
+    echo $row['phone_number'];
 }
                         ?>"
                         name="phone_number"/></div>
@@ -139,7 +134,7 @@ if(isset($_SESSION['status']))
                         <div id="r1" name="Subject">Subject: <select required="" name="Subject">
   <option  value="<?php if($book and $sub) echo $sub; 
   else echo "No Subject";?>"><?php if($book and $sub) echo $sub; 
-  else echo "Select Subject";?></option>
+  else echo "No Subject";?></option>
   <option   value="Book Return">Book Return</option>
   <option   value="Suggestion">Suggestion</option>
   <option   value="Book Request">Book Request</option>
@@ -158,22 +153,16 @@ if(isset($_SESSION['status']))
                 </div>
             </div>
 
-
+        <div id = "footer">
+            <strong>Library Management System</strong>
+            <br />
+            <strong>Dhaka Polytechnic Institute</strong>
+            <br />
+            <strong>All Rights Reserves (<?php echo "2017 - ".date("Y"); 
+            
+            ?>)</strong>
+        </div>
 
     
 </body>
 </html>
-<div id = "footer">
-	
-	<font color="white" face="arial">
-	    	<strong><a href="contact.php">Contact</a></strong>
-	    	<strong><a href="terms.php#tos">Terms of Service</a></strong>
-	    	<strong><a href="terms.php#Returns">Return Policies</a></strong>
-	    	<strong><a href="terms.php#refund">Refund Policy</a></strong>
-	    	<br /></font>
-	    	<strong>Dhaka Polytechnic Institute</strong>
-	    	<br />
-	    	<strong>All Rights Reserves (<?php echo "2017 - ".date("Y"); 
-	    	
-	    	?>)</strong>
-	    </div>

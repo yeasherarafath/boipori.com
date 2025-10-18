@@ -4,7 +4,7 @@
 if(isset($_SESSION['status'])){
 	        		if($_SESSION['status'] == "on"){
 	        			$email = $_SESSION['email'];
-    $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+    $db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 
         $sql = "SELECT * FROM student_info WHERE email = '$email'";
         $result = mysqli_query($db, $sql);
@@ -13,7 +13,7 @@ if(isset($_SESSION['status'])){
 }
 else
     {
-    	$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+    	$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
         $sql = "SELECT* FROM student_info WHERE id = '1'";
         $result = mysqli_query($db, $sql);
         $row = mysqli_fetch_array($result);
@@ -26,7 +26,7 @@ else
 	    		if(isset($_SESSION['status'])){
 	        		if($_SESSION['status'] == "on"){
 	        			$email = $_SESSION['email'];
-	        			$dbv = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+	        			$dbv = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 	        			$v =$rowa['visitor']+1;
     $sqlv = "UPDATE student_info SET visitor = '$v' WHERE email = '$email'";
     //echo $sqlv;
@@ -37,7 +37,7 @@ else
 	        	else
 	        	{
 
-	   $dbgv = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+	   $dbgv = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 	      $gv = $row['gvisitor']+1;
     $sqlgv = "UPDATE student_info SET gvisitor = '$gv' WHERE id = 1";
     #echo $sqlgv;
@@ -46,18 +46,6 @@ else
 	        	
 <html>
     <head>
-     <meta charset="UTF-8">
-  <meta name="description" content="This is a Project of Dhaka Polytechnic Institute Computer Department - Subject E-Commerce and CMS B Yasir and TeamA.">
-  <meta name="keywords" content="e-Commerce, project, book buy, book view, famous Books, Buy books">
-  <meta name="author" content="Yasir Arafat">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta property="og:type"            content="Books" /> 
-<meta property="og:url"             content="http://www.projectya.cf/" /> 
-<meta property="og:title"           content="Boipori Porject Home" /> 
-<meta property="og:description"     content="This is a Project of Dhaka Polytechnic Institute Computer Department - Subject E-Commerce and CMS B Yasir and TeamA."/>
-<meta property="og:image"           content="http://www.projectya.cf/images/logo/favicon.png" />
-
         <title>
             Home
         </title>
@@ -118,7 +106,7 @@ else
 	        			}
 	        			else
 	        			{
-	        				echo "<a href = 'profile.php'><img src = $img width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'admin_tool.php' style = 'color: white; text-decoration: none;'>Admin Tool</a></li></ul>";
+	        				echo "<a href = 'profile.php'><img src = $img width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
 	        			}
 	    			}
 	    		}
@@ -127,7 +115,7 @@ else
 
 		  <form action="book_view.php" > 
 <div id = 'h1' style='height: 100px; margin: 0px;'><?php
-		$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "books");
+		$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "books");
 		$tables = ['computer_science', 'historical' , 'drama'];
 			foreach($tables as $values){
 
@@ -136,12 +124,11 @@ else
 				$cc = 1;
 
 				while($row = mysqli_fetch_array($result)){
-                   $bimg = strtoupper($row['image']);
-					$p = 'images/book_images/'.$bimg;
+					$p = 'images/book_images/'.$row['image'];
 				$var = $row['bookid'];
 					$tab = $values;
 						
-				
+					$p = 'images/book_images/'.$row['image'];
 					$var = $row['bookid'];
 					$tab = $values;
 					echo "<a href = book_view.php?val=$var&cat=$tab>";
@@ -168,7 +155,7 @@ else
 	    	</div>
 
 	    	<div id = r2>
-	    			    	<a href = 'historical.php' style = 'color: black; text-decoration: none;'>Historical</a>	
+	    			    	<a href = 'computer_science.php' style = 'color: black; text-decoration: none;'>Historical</a>	
 
 	    	</div>
 
@@ -190,7 +177,7 @@ else
 		<div id = 'center' style="margin-top: 5px; margin-left: 6px; overflow: auto;">
 		<form action="book_view.php" >  
 	<?php
-		$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "books");
+		$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "books");
 		$tables = ['computer_science', 'historical', 'drama'];
 		function show_item($tables, $db){
 			$t = 1;
@@ -199,8 +186,7 @@ else
 				$sql = "SELECT * FROM $values";
 				$result = mysqli_query($db, $sql);
 				while($row = mysqli_fetch_array($result)){
-                    $bimg = strtoupper($row['image']);
-					$p = 'images/book_images/'.$bimg;
+					$p = 'images/book_images/'.$row['image'];
 					$var = $row['bookid'];
 					$tab = $values;
 					echo "<a href = book_view.php?val=$var&cat=$tab>";
@@ -240,10 +226,7 @@ else
 			<form action='login_process.php' method='POST'>
 				<div id = 'r1'>Email : <input type='email' name='email'/></div>
 				<div id = 'r2'>Password : <input type='password' name='password'/></div>
-                <br>
-                <div id='r1' style='float: left;'><a href='verify.php'>Forget Password</a></div>
-                <br>
-				<div id = 'r2' style='float=left';><input type='submit' name='submit' value='LogIn'/><br></div>
+				<div id = 'r1'><input type='submit' name='submit' value='LogIn'/></div>
 			</form>
 		</div>
 
@@ -294,7 +277,7 @@ else
 	    			$key = array("first_name", "last_name", "email", "department", "roll", "phone_number", "address", "gender", "date_of_birth");
 	    		$email = $_SESSION['email'];
 	    		$sql = "SELECT * FROM `student_info` WHERE email = '$email'";
-				$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+				$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 				$profile = mysqli_fetch_array(mysqli_query($db, $sql));
 				$c = 1;
 				if(isset($_SESSION['status'])){
@@ -305,13 +288,17 @@ else
 	        		#echo "".$email."";	
 	        		/*'first_name", "last_name", "email", "department", "", "phone_number", "address", "gender", "date_of_birth'*/
 	
-		$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+		$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 	    $sql = "SELECT * FROM `student_info` WHERE email = '$email'";
 	    $result = mysqli_query($db, $sql);
 	    $ok = mysqli_fetch_array($result);
-	    
+	    $x = 'Your ID '.$ok['id'].' Your First Name '.$ok['first_name'].' Your Last Name '.$ok['last_name'].' Your Email '.$ok['email'].' Your department '.$ok['department'].' Your Roll '.$ok['roll'].' Your Address '.$ok['address'].' Your Gender '.$ok['gender'].' Your BOD '.$ok['date_of_birth'].' ';
+	    //echo $x;
+
+		# echo "";
 				echo "<div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px;'>
 			<div id = 'title'><b>Profile</b></div>";
+				echo "<div id = 'r1'><img src = '$img'/ width = 150 height = 150></div>";
 $list = array("First Name", "Last Name", "Email", "Department", "Roll", "Phone Number", "Address", "Gender", "Date of birth");
 				foreach($key as $value){
 					if($c%2 == 0){
@@ -355,7 +342,7 @@ $list = array("First Name", "Last Name", "Email", "Department", "Roll", "Phone N
 	    	<strong><a href="terms.php#tos">Terms of Service</a></strong>
 	    	<strong><a href="terms.php#Returns">Return Policies</a></strong>
 	    	<strong><a href="terms.php#refund">Refund Policy</a></strong>
-            <strong><a href="news.php">News</a></strong>
+	    	<strong><a href="news.php">News</a></strong>
 	    	<br /></font>
 	    	<strong>Dhaka Polytechnic Institute</strong>
 	    	<br />
@@ -372,11 +359,11 @@ var name = "<?php
 if(isset($_SESSION['status'])){
 	        		if($_SESSION['status'] == "on"){
 	        			$email = $_SESSION['email'];
-$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
 	    $sql = "SELECT * FROM student_info WHERE email = '$email'";
 	    $result = mysqli_query($db, $sql);
 	    $ok = mysqli_fetch_array($result);
-	    echo $ok['first_name']." ".$ok['last_name'];
+	    echo $ok['first_name'];
 }
 }
 else

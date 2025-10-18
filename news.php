@@ -6,7 +6,7 @@
 <head>
 	<title>News</title>
 	        <link rel="icon" type="image/png" sizes="16*16"  href="/images/logo/favicon.png">
-            
+
 	<link rel="stylesheet" type="text/css" href="style.css">
 	<style>
 		#rrs,
@@ -28,7 +28,7 @@
 		}
 		body
 		{
-			background-color: #F8F9FA;
+			background-color: white;
 		}
 		h1
 		{
@@ -41,9 +41,7 @@
 			width:1090px;
 			padding-left: 2px;
 			padding-right: 2px;
-			background-color:white;
 		}
-	
 	</style>
 </head>
 <body>
@@ -108,26 +106,17 @@
 <center>
 <div id="tst"><a href="#cf" class="add-to-cart-btn">Contact Form</a></div>
 <div id="tst"><a href="#pi" class="add-to-cart-btn">Profile Image</a></div>
-<div id="tst"><a href="#qr" class="add-to-cart-btn">QR Removed</a></div>
-<div id="tst"><a href="#bs" class="add-to-cart-btn">Book Show</a></div>
+<div id="tst"><a href="#refund" class="add-to-cart-btn">Refund</a></div>
+<div id="tst"><a href="#shipping" class="add-to-cart-btn">Shipping</a></div>
+<div id="tst"><a href="#contact" class="add-to-cart-btn">Contact</a></div>
 </center>
 
-<div id="block">
-<center> <h1 id="qr">Upcomming Futures</center>
-<font color="red" face="Bahnschrift">Last modified: November 08, 2019
-</font>
-<hr>
 
-<font color="#968A8A" face="Quantico">
-	<li1>
-We are Going Add our New Email for users to Connect with us easily :)
-<br></div></li></li1></font>
 <div id="rrs"><div id="block">
-<center> <h1 id="cf">Update: User Friendly Contact Form</center>
+<h1 id="#cf">Update: User Friendly Contact Form</h1>
 <font color="red" face="Bahnschrift">Last modified: November 05, 2019
 </font>
 <hr>
-
 
 <font color="#968A8A" face="Quantico">
 	<li1>
@@ -135,7 +124,7 @@ We Have Updated Contact Form For Users. Ex: For Logged In Users Contact forms <b
 </font>
 <br>
 
-If User Get 0 Result From Search Result Page and Click "<b>Contact Us</b>" Button, Contact Us page's Subject Menu and Message Field Will Be Filled Up Automatically <img  style="vertical-align:middle;"src="https://yaadpi.000webhostapp.com/images/logo/search_0_found.JPG">
+If User Get 0 Result From Search Result Page and Click "<b>Contact Us</b>" Button, Contact Us page's Subject Menu and Message Field Will Be Filled Up Automatically <img  style="vertical-align:middle;"src="https://yaadpi.000webhostapp.com/images/logo/qr-removed.JPG">
 Because We Want to Make our Costumer Happy - <font color="red" face="Bahnschrift">Modified: November 05, 2019
 </font>
 <br></div></li>
@@ -144,7 +133,7 @@ Because We Want to Make our Costumer Happy - <font color="red" face="Bahnschrift
 
 
 <div id="block">
-<center> <h1 id="qr">Update1: User QR Image Removed</center>
+<h1 id="#qr">Update1: User QR Image Removed</h1>
 <font color="red" face="Bahnschrift">Last modified: November 04, 2019
 </font>
 <hr>
@@ -159,7 +148,7 @@ We Have Removed User QR Image From Our Site For Security Issue. <img  style="ver
 
 
 <div id="block">
-<center> <h1 id="pi">Update3: Profile Image update</center>
+<h1 id="#pi">Update3: Profile Image update</h1>
 <font color="red" face="Bahnschrift">Last modified: November 06, 2019
 </font>
 <hr>
@@ -171,21 +160,6 @@ We Have Removed User QR Image From Our Site For Security Issue. <img  style="ver
 	Now New Users Can Skip Profile Image in Registration Form.- <font color="red" face="Bahnschrift">Modified: November 03, 2019
 <br></div></li></li1></font>
 
-
-
-
-<div id="block">
-    <font color=black>
-<center> <h1 id="bs">Update4: New Book Show</center></font>
-<font color="red" face="Bahnschrift">Last modified: November 06, 2019
-</font>
-<hr>
-<font color="#968A8A" face="Quantico">
-	<li1>
-	    We Have changed Our Book Showing System Now You Can Show Our Latest Book in First Row <br><img  style="vertical-align:middle; width:1091px;"src="https://yaadpi.000webhostapp.com/images/logo/book show updt.JPG
-">
-</li>- <font color="red" face="Bahnschrift">Modified: November 06, 2019</font><br>
-<br></div></li></li1></font>
 
 
 </div>
@@ -202,16 +176,17 @@ We Have Removed User QR Image From Our Site For Security Issue. <img  style="ver
 	<img style="width: 50px" src="images/payment/rocket.webp">
 	</div>
 <div id = "footer">
-  
-  <font color="white" face="arial">
-        <strong><a href="contact.php">Contact</a></strong>
-        <strong><a href="terms.php#tos">Terms of Service</a></strong>
-        <strong><a href="terms.php#Returns">Return Policies</a></strong>
-        <strong><a href="terms.php#refund">Refund Policy</a></strong>
-        <br /></font>
-        <strong>Dhaka Polytechnic Institute</strong>
-        <br />
-        <strong>All Rights Reserves (<?php echo "2017 - ".date("Y"); 
-        
-        ?>)</strong>
-      </div>
+	
+	
+	<font color="white" face="arial">
+	    	<strong><a href="contact.php">Contact</a></strong>
+	    	<strong><a href="return&refund.php">Return Policies</a></strong>
+	    	<strong><a href="contact.php">Contact</a></strong>
+	    	<strong><a href="retun&refund.php">Refund Policy</a></strong>
+	    	<br /></font>
+	    	<strong>Dhaka Polytechnic Institute</strong>
+	    	<br />
+	    	<strong>All Rights Reserves (<?php echo "2017 - ".date("Y"); 
+	    	
+	    	?>)</strong>
+	    </div>

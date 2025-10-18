@@ -56,13 +56,13 @@
         }
       }
            
-        $db = new mysqli("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+        $db = new mysqli('localhost', 'root', '','users');
     
    //image will be savaed this path. as $email.jpg
  //name of image.
 #echo $password." ".$confirm_password;
         //connect to database.
-        if(empty($first_name) || empty($email) || empty($date_of_birth) || empty($phone_number) || empty($address) || empty($gender) || $password!=$confirm_password )
+        if(empty($first_name) || empty($email) || empty($date_of_birth) || empty($roll) || empty($phone_number) || empty($address) || empty($gender) || $password!=$confirm_password )
 {
   echo ' <div id="Errchk"><img src=images/logo/error.png weight=70% height=70%>';
        if(empty($first_name))
@@ -98,7 +98,10 @@
        {
         echo'Password and Confirm Pasword Not matching';
        }
-     
+       if(!$fileName)
+       {
+        echo '<img src=images/logo/profile.png> Error Image</div>';
+       }
 
         
       
@@ -113,16 +116,7 @@ else
 	$v = 0;
 
         $sql = "INSERT INTO student_info (first_name, last_name, email, department, roll, phone_number, address, gender, date_of_birth, password, image_name,visitor,gvisitor) VALUES ('$first_name', '$last_name', '$email', '$department', '$roll', '$phone_number', '$address', '$gender', '$date_of_birth', '$password', '$imgname','$v','$gv')";
-
-
-        $name =$first_name." ".$last_name ;
-      $date = date("d-m-Y");
-      $day = date("l");
-      $time  =date("h:i:sa");
-  $myfile = fopen("log.php", "a");
-fwrite($myfile,"<tr><td> ".$name."</td><td> Sign Up</td><td> ".$day." </td><td> ".$date." </td><td> ".$time."</td><br>".PHP_EOL);
-        $_SESSION['status'] = "on";
-        $_SESSION['email'] = $_POST['email'];
+        
       
 
         
@@ -134,13 +128,18 @@ fwrite($myfile,"<tr><td> ".$name."</td><td> Sign Up</td><td> ".$day." </td><td> 
         if($db->query($sql)===TRUE)
 {
 
+      $name =$first_name." ".$last_name ;
+      $date = date("d-m-Y");
+      $day = date("l");
+      $time  =date("h:i:sa");
+  $myfile = fopen("log.php", "a");
+fwrite($myfile,"<tr><td> ".$name."</td><td> Sign Up</td><td> ".$day." </td><td> ".$date." </td><td> ".$time."</td><br>".PHP_EOL);
+        $_SESSION['status'] = "on";
+        $_SESSION['email'] = $_POST['email'];
         echo "<div id='Errchk'><br><center> <img src=images/logo/success.gif > </center></div>";
 
-echo "<script>
-         setTimeout(function(){
-            window.location.href = 'index.php';
-         }, 1600);
-      </script>";
+        header('Refresh: 5;URL=index.php');
+
 
 }
 else

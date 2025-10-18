@@ -1,20 +1,11 @@
 <?php session_start();
 ?>
-	<?php 
-	    		if(isset($_SESSION['status'])){
-	        		if($_SESSION['status'] == "on"){
-	        			$email = $_SESSION['email'];
-	        						$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
-	    $sql = "SELECT * FROM student_info WHERE email = '$email'";
-	    $result = mysqli_query($db, $sql);
-	    $ok = mysqli_fetch_array($result);
-	        		}
-	    		}?>
+
 <!DOCTYPE html>
 <html>
 <head>
 	<title>Return & Refund Policy</title>
-	        <link rel="icon" type="image/png" sizes="64*64"  href="/images/logo/favicon.png">
+	        <link rel="icon" type="image/png" sizes="16*16"  href="/images/logo/favicon.png">
 
 	<link rel="stylesheet" type="text/css" href="style.css">
 	<style>
@@ -48,7 +39,7 @@
 <body>
 
 	   <div id = "header">
-	    	<a href="index.php"><img src="images/logo/logo1two.png" height="70" width="70" style = "float: left;"/></a>
+	    	<a href="index.php"><img src="images/logo/logo1.png" height="70" width="70" style = "float: left;"/></a>
 	    	<div id = "search_box">
 	    		<form action="search_result.php" method = "GET">
 	    			
@@ -83,7 +74,6 @@
 	    			<span id = "ran_qac" style = "font-size: 13px; font-family: Segoe Script"></span>
 	    		</form>
 	    	</div>	
-<font color="#968A8A" face="Quantico">
 
 	    	<?php 
 	    		if(isset($_SESSION['status'])){
@@ -92,16 +82,15 @@
 	        			$admin = 'admin@boipori.com';
 	        			if($email!=$admin)
 	        			{
-	        			    $img= 'images/users_images/'.$ok['image_name'] ;
-	        				echo "<a href = 'profile.php'><img src = '$img' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
+	        				echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
 	        			}
 	        			else
 	        			{
-	        				echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
+	        				echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
 	        			}
 	    			}
 	    		}
-	    	?></font>
+	    	?>
 	    </div>
 <div id="policies">
 <p>Thanks for shopping at yaadpi <br><p>
@@ -117,7 +106,7 @@
 
 
 	<div id="rrs">
-<h1 id="tos">Terms of Service</h1>
+<h1 id="#tos">Terms of Service</h1>
 <hr>
 <font color="#968A8A" face="Quantico">
 	<li>
@@ -184,11 +173,12 @@ costs are nonrefundable.</li><br>
 	</div>
 <div id = "footer">
 	
+	
 	<font color="white" face="arial">
 	    	<strong><a href="contact.php">Contact</a></strong>
-	    	<strong><a href="terms.php#tos">Terms of Service</a></strong>
-	    	<strong><a href="terms.php#Returns">Return Policies</a></strong>
-	    	<strong><a href="terms.php#refund">Refund Policy</a></strong>
+	    	<strong><a href="return&refund.php">Return Policies</a></strong>
+	    	<strong><a href="contact.php">Contact</a></strong>
+	    	<strong><a href="retun&refund.php">Refund Policy</a></strong>
 	    	<br /></font>
 	    	<strong>Dhaka Polytechnic Institute</strong>
 	    	<br />

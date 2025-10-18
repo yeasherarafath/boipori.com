@@ -11,10 +11,9 @@
     <div id = "header">
         <a href="index.php"><img src="images/logo/logo1.png" height="70" width="70" style = "float: left;"/></a>
             <div id = "search_box">
-            <form method="post" action = "search_result.php" enctype="multipart/form-data">
+            <form method="post" action = "db_manage.php" enctype="multipart/form-data">
                     <input type="ala" name="oka" placeholder="Search">
-                    <input type="submit" name="submit" value = "Search" style = "background-color: red;">
-</form></div>
+                    <input type="submit" name="submit" value = "Search" style = "background-color: white;">
 
 <font color="black">
             <?php 
@@ -22,10 +21,10 @@
                         echo "
                         <span style = 'float: right; padding: 5px; border: 1px solid #e7e2e2;margin: 5px;'>
 
-                        <a href = 'registration.php' style = 'text-decoration: none; color: red;'>Registration</a>
+                        <a href = 'registration.php' style = 'text-decoration: none; color: white;'>Registration</a>
                     </span>
                          <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
-                        <a href = 'login.php' style = 'text-decoration: none; color: red;'>LogIn</a>
+                        <a href = 'login.php' style = 'text-decoration: none; color: white;'>LogIn</a>
                     </span>";
                     
                 }
@@ -33,7 +32,7 @@
                     $email = $_SESSION['email'];
                     echo "</span>
                          <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
-                        <a href = 'log_out.php' style = 'text-decoration: none; color: red;'>LogOut ($email)</a>
+                        <a href = 'log_out.php' style = 'text-decoration: none; color: white;'>LogOut ($email)</a>
                     </span>";
                 }
             ?></font>
@@ -57,7 +56,7 @@ if($email!=$admin)
                         }
                         else
                         {
-                            echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a><li><a href = 'index.php' style = 'color: black; text-decoration: none;'>Home</a></li> <li><a href = 'profile.php' style = 'color: black; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: black; text-decoration: none;'>Contact</a></li><li><a href = 'admin_tool.php' style = 'color: black; text-decoration: none;'>Admin Tool</a></li></ul>";
+                            echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a><li><a href = 'index.php' style = 'color: black; text-decoration: none;'>Home</a></li> <li><a href = 'profile.php' style = 'color: black; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: black; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: black; text-decoration: none;'>DB Manageme</a></li></ul>";
                         }
 }
 ?>
@@ -112,8 +111,6 @@ if($email!=$admin)
                     <a href="all_profile.php" class="add-to-cart-btn">All Profile</a>
                     <a href="db_manage.php" class="add-to-cart-btn">Book Add</a>
                     <a href="book_catagory_view.php" class="add-to-cart-btn">All Book View</a>
-                    <a href="statistics.php" class="add-to-cart-btn">Statistics</a>
-                    <a href="log.php" class="add-to-cart-btn">Log View</a>
 </div>
                       
                         

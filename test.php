@@ -1,81 +1,23 @@
-<?php session_start(); ?>
-<!DOCTYPE html>
-<html>
-<head>
-	<title>Success</title>
-		<link rel="stylesheet" type="text/css" href="style.css">
-
-</head>
-<body>
-Success! <br>
-
-<?php 
-                if(isset($_SESSION['status'])){
-                    if($_SESSION['status'] == "on"){
-                        $email = $_SESSION['email'];
-                        $db = mysqli_connect("localhost", "id11408099_filmactionbd","filmactionbd@gmail.com", "id11408099_users");
-
-        $sql = "SELECT * FROM student_info";
-        $result = mysqli_query($db, $sql);
-        $row = mysqli_fetch_array($result);
-                    }
-                }?>
-</body>
-</html>
-<?php
-if(isset($_POST['contact']))
-{
-	$name = $_POST['fullname'];
-	$email = $_POST['email'];
-	$phone_number = $_POST['phone_number'];
-	$subject = $_POST['Subject'];
-	$msg = $_POST['msg'];
-	echo "parameter passed<br>";
-	echo "name: ".$name."<br>";
-	echo "email: ".$email."<br>";
-	echo "phone_number: ".$phone_number."<br>";
-	echo "subject: ".$subject."<br>";
-	echo "Message: ".$msg."<br>";
-	if(isset($_SESSION['status'])){
-        if($_SESSION['status'] == "on"){
-        	$q = "UPDATE student_info SET message = '$msg', subject = '$subject' WHERE email ='$email'";
-    $ok = mysqli_query($db,$q);
-    if($ok)
-    {
-        echo "<div id='Errchk'><br><center> <img src=images/logo/success.gif > </center></div>";
- 
-    }
-    else
-    {
-        echo "error<br>".mysqli_errno($db).": ".mysqli_error($db);
-    }
-
-        }
-    }
-    else
-    {
-        $db = mysqli_connect("localhost", "id11408099_filmactionbd","filmactionbd@gmail.com", "id11408099_users");
-
-
-        if($phone_number==NULL)
-        {
-            $phone_number = 0;
-        }
-       
-        	$q = "INSERT INTO guest_count (first_name,email,phone_number,subject,message) 
-        	VALUES ('$name','$email','$phone_number','$subject','$msg')";
-    $ok = mysqli_query($db,$q);
-    echo $q;
-    if($ok)
-    {
-        echo "<div id='Errchk'><br><center> <img src=images/logo/success.gif > </center></div>";
- 
-    }
-    else
-    {
-        echo "<br>error<br>".mysqli_errno($db).": ".mysqli_error($db);
-    }
-    }
-
-}
-?>
+<div id = "search_box">
+          <form action="search_result.php"  method = "GET">
+            
+<input type="ala" name="oka" placeholder="Search" id="sb" >
+            <input type="submit" name="submit"   style = "background-color: white;"></form></div>
+<script>
+
+  var arr = ["Hello world!", "Search a xx"];
+  var x = Math.floor(Math.random() * 2);
+
+  var i = 0;
+  var text = arr[x];
+  function animSearchBox(){
+    i+=1;
+    var subText = text.slice(0, i);
+    var d = document.getElementById('sb').placeholder  = subText;
+    if(i>=text.length){
+      text = arr[x];
+       i = 0;
+    }
+}
+setInterval(animSearchBox, 200);
+</script>

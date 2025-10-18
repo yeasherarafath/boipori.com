@@ -1,35 +1,12 @@
 <?php session_start();
 ?>
-<?php 
-          if(isset($_SESSION['status'])){
-              if($_SESSION['status'] == "on"){
-                $email = $_SESSION['email'];
-                $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
-        $sql = "SELECT * FROM student_info";
-        $result = mysqli_query($db, $sql);
-        $row = mysqli_fetch_array($result);
-          
-              }
-          }?>
-            <?php 
-          if(isset($_SESSION['status'])){
-              if($_SESSION['status'] == "on"){
-                $email = $_SESSION['email'];
-                      $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
-      $sql = "SELECT * FROM `student_info` WHERE email = '$email'";
-      $result = mysqli_query($db, $sql);
-      $ok = mysqli_fetch_array($result);
-$img= 'images/users_images/'.$ok['image_name'] ;
-              }
-          }?>
+
 <html>
     <head>
         <title>
-            Delete profile :(
+            Payment
         </title>
         <link rel="stylesheet" type="text/css" href="style.css" />
-                  <link rel="icon" type="image/png" sizes="64*64"  href="/images/logo/favicon.png">
-
     </head>
     <body>
       <div id = "header">
@@ -67,8 +44,7 @@ $img= 'images/users_images/'.$ok['image_name'] ;
 
             <span id = "ran_qac" style = "font-size: 13px; font-family: Segoe Script"></span>
           </form>
-        </div>  <font color="#968A8A" face="Quantico">
-
+        </div>  
         <?php 
           if(isset($_SESSION['status'])){
               if($_SESSION['status'] == "on"){
@@ -76,13 +52,11 @@ $img= 'images/users_images/'.$ok['image_name'] ;
                 $admin = 'admin@boipori.com';
                 if($email!=$admin)
                 {
-                  echo "<a href = 'profile.php'><img src = '$img' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'>                  <li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li>
-<li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
+                  echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
                 }
                 else
                 {
-                  echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'>                  <li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li>
-<li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
+                  echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
                 }
             }
           }
@@ -91,9 +65,18 @@ $img= 'images/users_images/'.$ok['image_name'] ;
             echo "<Script>window.location.replace('/'); </Script>";
 
           }
-        ?></font>
+        ?>
       </div>
-</div></form>
+<?php
+
+    $db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
+
+        $sql = "SELECT * FROM student_info";
+        $result = mysqli_query($db, $sql);
+        $row = mysqli_fetch_array($result);
+          
+
+    ?></div></form>
       <div id ="payment-icon">
   <font face="Arial">We accept payment via</font>
   <img style="width: 30px" src="images/payment/cod.webp">
@@ -136,10 +119,10 @@ $img= 'images/users_images/'.$ok['image_name'] ;
 
 if(isset($_POST['deletprofile']))
 {
-    $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
-      $sql = "SELECT * FROM student_info WHERE email = '$email'";
+    $db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "users");
+      $sql = "SELECT * FROM student_info ";
     $profile = mysqli_fetch_array(mysqli_query($db, $sql));
-    if($_POST['pass']==$_POST['cpass'] and $_POST['pass']==$profile['password'] and $email != 'admin@boipori.com')
+    if($_POST['pass']==$_POST['cpass'] and $_POST['pass']==$profile['password'])
     {
       $q = "DELETE FROM student_info WHERE email='$email'";
  
@@ -155,16 +138,11 @@ unset($_SESSION['email']);
       </script>
 ";
     }
-    
-    
-  }if($email == 'admin@boipori.com')
+    else
     {
-        echo "<div id=errchk style=height:20px> <img src='/images/logo/warning1.png' width='7%' height='99%'>    Admin ID NOT Deletable</div>";
+        echo "<div id=errchk>PassWord Not Matched".mysqli_error($db)."</div>";
     }
-    if($_POST['pass']!=$_POST['cpass'] or $_POST['pass']!=$profile['password'])
-    {
-        echo "<div id=errchk style=height:20px; padding:3px> <img src='/images/logo/warning1.png' width='7%' height='99%'>   PassWord Not Matched".mysqli_error($db)."</div>";
-    }
+  }
     }
     
 
@@ -199,7 +177,7 @@ unset($_SESSION['email']);
   echo "<div id='ptm'>Total Bill </div><div id='atm'>".(int)$tp."TK.</div><br>";
   echo "<hr>";
 echo "<div id='ptm'>Payable Bill </div><div id='atm'>".(int)$tp."TK.</div><br><br>";
-echo "<div style=float:right; padding:50px><a href = 'payment.php?' class='add-to-cart-btn'> Pay ".$tp."Tk</a></div>";
+echo "<div style=float:right; padding:50px><a href = 'delete_profile.php?' class='add-to-cart-btn'> Pay ".$tp."Tk</a></div>";
         ?>
 </font>
 </center>
@@ -218,11 +196,13 @@ echo "<div style=float:right; padding:50px><a href = 'payment.php?' class='add-t
   </div>
 <div id = "footer">
   
+  
   <font color="white" face="arial">
         <strong><a href="contact.php">Contact</a></strong>
-        <strong><a href="terms.php#tos">Terms of Service</a></strong>
-        <strong><a href="terms.php#Returns">Return Policies</a></strong>
-        <strong><a href="terms.php#refund">Refund Policy</a></strong>
+        <strong><a href="#">Return Policies</a></strong>
+        <strong><a href="contact.php">Contact</a></strong>
+        <strong><a href="#">Contact</a></strong>
+        <strong><a href="#">Refund Policy</a></strong>
         <br /></font>
         <strong>Dhaka Polytechnic Institute</strong>
         <br />
@@ -230,3 +210,4 @@ echo "<div style=float:right; padding:50px><a href = 'payment.php?' class='add-t
         
         ?>)</strong>
       </div>
+      
