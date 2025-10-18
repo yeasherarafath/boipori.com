@@ -1,0 +1,66 @@
+<?php session_start();
+?>
+
+<html>
+    <head>
+        <title>
+            Home
+        </title>
+        <link rel="stylesheet" type="text/css" href="style.css" />
+    </head>
+    <body>
+
+	    <div id = "header">
+	    	<a href="/"><img src="images/logo/logo1.png" height="70" width="70" style = "float: left;"/></a>
+	    	<div id = "search_box">
+	    		<form action="search_result.php" method = "GET">
+	    			
+<input type="ala" name="oka" placeholder="Search" placeholder="Search" Value="search">
+	    			<input type="submit" name="submit"   style = "background-color: white;">
+
+
+			<div id = 'title'><b>LogIn</b></div>
+			<form action='login_process.php' method='POST'>
+				<div id = 'r1'>Email : <input type='email' name='email'/></div>
+				<div id = 'r2'>Password : <input type='password' name='password'/></div>
+				<div id = 'r1'><input type='submit' name='submit' value='LogIn'/></div>
+			</form>
+		</div>
+
+				<div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px;'>
+			<div id = 'title'><b>Registration</b></div>
+			<form method='post' action = 'registration_success.php' enctype='multipart/form-data'>
+        		<input type='hidden' name='size' value='1000000'>
+        		<div id = 'r1'>First Name : <input type='text' name='first_name'/></div>
+
+        		<div id = 'r2'>Last Name : <input type='text' name='last_name'/></div>
+
+        		<div id = 'r1'>Email : <input type='email' name='email'/></div>
+   
+        		<div id = 'r2'>Department : <input type='text' name='department'/></div>
+
+        		<div id = 'r1'>Roll No : <input type='number' name='roll'/></div>
+   
+        		<div id = 'r2'>Phone Number : <input type='number' name='phone_number'/></div>
+   
+        		<div id = 'r1'>Address : <input type='text' name='address'/></div>
+   
+        		<div id = 'r2'>Gender : <input type='radio' name='gender' value='male' required/> Male : <input type='radio' name='gender' value='female' /> Female</div>
+
+        		<div id = 'r1'>Date of birth (please use this formate : '5/4/1995') : <input type='text' name='date_of_birth'/> </div>
+    
+        		<div id = 'r2'>Password : <input type='password' name='password'/></div>
+       
+        		<div id = 'r1'>Confirm password : <input type='password' name='confirm_password'/></div>
+  
+        		<div id = 'r2'>Select Image : <input type='file' name='image_name' required/></div>
+       
+        		<div id = 'r1'><input type='submit' name='registration' value = 'Register'></div>
+    		</form>
+		</div>
+";
+	    			
+	    		}
+	    		
+    </body>
+</html>
