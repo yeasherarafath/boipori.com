@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css?family=B612&display=swap');
+
 hr{
 	border: 1px solid #e7e2e2;
 }
@@ -16,7 +18,7 @@ body{
   height: 100%;
 }
 #header{
-	background-color: black;
+	background-color: #4267b2;
 	color: white;
 	border: 1px solid white;
 	margin: 0px;
@@ -50,6 +52,8 @@ td{
 	background-color: #f9f9f9;
 	border: 1px solid #e7e2e2;
 	margin: 5px;
+	font-family: 'Titillium Web', sans-serif;
+
 
 }
 
@@ -99,14 +103,14 @@ input[type=ala]
 {
 	
 	width: 60%;
-	height: 35px;
+	height: 40px;
   box-sizing: border-box;
   border: 2px solid powderblue;
   border-radius: 4px;
   font-size: 16px;
   background-color: white;
   background-image: url('images/logo/search.png');
-  background-position: 10px 10px; 
+  background-position: 3%;
   background-repeat: no-repeat;
   padding-left: 50px;
  
@@ -166,6 +170,7 @@ input[type=connam]
   {
     width: 300px;
     height: 30%;
+    padding: 7px;
     background-color: lightgreen;
     font-family: arial;
     border-radius: 3px;
@@ -266,4 +271,68 @@ input[type=connam]
   margin-top: 5px;
   float: left;
   width:100%;
+}
+#ptm
+{
+  padding-left: 20px;
+  display: inline;
+  float:left;
+  width:160px;
+}
+#atm
+{
+  
+  padding-left: 50px;
+  display: inline;
+  width : 70px;
+  float:right;
+
+}
+#aa
+{
+    float:right;
+    width:319px;
+    height:500px;
+}
+hr
+{
+    border: 1px solid #968A8A;
+}
+#mindiv
+{
+  height: 20px;
+  float: middle;
+  border-right: 1px solid red;
+  border-left: 1px solid red;
+
+}
+a:hover
+{
+  font-size: 100%;
+}
+#ptmpay
+{
+  padding-left:100px;
+  display: inline;
+  float:right;
+  width:105px;
+}
+#atmpay
+{
+  
+  padding-left: 50px;
+  display: inline;
+  width : 70px;
+  float:right;
+
+}
+#ptm1
+{
+  padding-left:0;
+  padding-right:0;
+  display: inline;
+  float:left;
+  width:600px;
+  height: 900px
+    
 }

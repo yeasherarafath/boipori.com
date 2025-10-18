@@ -1,21 +1,79 @@
 <?php session_start();
 ?>
+<?php
+if(isset($_SESSION['status'])){
+	        		if($_SESSION['status'] == "on"){
+	        			$email = $_SESSION['email'];
+    $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
 
+        $sql = "SELECT * FROM student_info WHERE email = '$email'";
+        $result = mysqli_query($db, $sql);
+        $rowa = mysqli_fetch_array($result);
+    }
+}
+else
+    {
+    	$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+        $sql = "SELECT* FROM student_info WHERE id = '1'";
+        $result = mysqli_query($db, $sql);
+        $row = mysqli_fetch_array($result);
+    }
+          
+
+    ?>
+
+<?php 
+	    		if(isset($_SESSION['status'])){
+	        		if($_SESSION['status'] == "on"){
+	        			$email = $_SESSION['email'];
+	        			$dbv = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+	        			$v =$rowa['visitor']+1;
+    $sqlv = "UPDATE student_info SET visitor = '$v' WHERE email = '$email'";
+    //echo $sqlv;
+        $resultv = mysqli_query($dbv, $sqlv);
+
+	        		}
+	        	}
+	        	else
+	        	{
+
+	   $dbgv = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+	      $gv = $row['gvisitor']+1;
+    $sqlgv = "UPDATE student_info SET gvisitor = '$gv' WHERE id = 1";
+    #echo $sqlgv;
+        $resultgv = mysqli_query($dbgv, $sqlgv);
+	        	}?>
+	        	
 <html>
     <head>
+     <meta charset="UTF-8">
+  <meta name="description" content="This is a Project of Dhaka Polytechnic Institute Computer Department - Subject E-Commerce and CMS B Yasir and TeamA.">
+  <meta name="keywords" content="e-Commerce, project, book buy, book view, famous Books, Buy books">
+  <meta name="author" content="Yasir Arafat">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta property="og:type"            content="Books" /> 
+<meta property="og:url"             content="http://www.projectya.cf/" /> 
+<meta property="og:title"           content="Boipori Porject Home" /> 
+<meta property="og:description"     content="This is a Project of Dhaka Polytechnic Institute Computer Department - Subject E-Commerce and CMS B Yasir and TeamA."/>
+<meta property="og:image"           content="http://www.projectya.cf/images/logo/favicon.png" />
+
         <title>
             Home
         </title>
         <link rel="stylesheet" type="text/css" href="style.css" />
+                <link rel="icon" type="image/png" sizes="16*16"  href="/images/logo/favicon.png">
+<link href="https://fonts.googleapis.com/css?family=Jura:400,500,700&display=swap" rel="stylesheet">
+
     </head>
     <body>
 
 	    <div id = "header">
 	    	<a href="index.php"><img src="images/logo/logo1.png" height="70" width="70" style = "float: left;"/></a>
 	    	<div id = "search_box">
-	    		<form action="search_result.php" method = "GET">
+	    		<form action="search_result.php"  method = "GET">
 	    			
-<input type="ala" name="oka" placeholder="Search" placeholder="Search" Value="search">
+<input type="ala" name="oka" placeholder="Search" id="sb" >
 	    			<input type="submit" name="submit"   style = "background-color: white;">
 
 
@@ -46,37 +104,44 @@
 	    			<span id = "ran_qac" style = "font-size: 13px; font-family: Segoe Script"></span>
 	    		</form>
 	    	</div>	
+	    	<div style="font-family: 'Jura', sans-serif;">
 	    	<?php 
 	    		if(isset($_SESSION['status'])){
 	        		if($_SESSION['status'] == "on"){
 	        			$email = $_SESSION['email'];
 	        			$admin = 'admin@boipori.com';
+	        			$img ='images/users_images/'.$rowa['image_name'];
 	        			if($email!=$admin)
 	        			{
-	        				echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
+
+	        				echo "<a href = 'profile.php'><img src = $img width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
 	        			}
 	        			else
 	        			{
-	        				echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
+	        				echo "<a href = 'profile.php'><img src = $img width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'admin_tool.php' style = 'color: white; text-decoration: none;'>Admin Tool</a></li></ul>";
 	        			}
 	    			}
 	    		}
 	    	?>
-	    </div>
+	    </div></div>
 
 		  <form action="book_view.php" > 
 <div id = 'h1' style='height: 100px; margin: 0px;'><?php
-		$db = mysqli_connect("databases.000webhost.com", "id11408099_filmactionbd1", "filmactionbd@gmail.com", "id11408099_books");
+		$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "books");
 		$tables = ['computer_science', 'historical' , 'drama'];
 			foreach($tables as $values){
-				$sql = "SELECT * FROM $values";
+
+				$sql = "SELECT * FROM $values ORDER BY bookid DESC";
 				$result = mysqli_query($db, $sql);
 				$cc = 1;
-				while($row = mysqli_fetch_array($result)){$p = 'images/book_images/'.$row['image'];
+
+				while($row = mysqli_fetch_array($result)){
+                   $bimg = strtoupper($row['image']);
+					$p = 'images/book_images/'.$bimg;
 				$var = $row['bookid'];
 					$tab = $values;
 						
-					$p = 'images/book_images/'.$row['image'];
+				
 					$var = $row['bookid'];
 					$tab = $values;
 					echo "<a href = book_view.php?val=$var&cat=$tab>";
@@ -103,7 +168,7 @@
 	    	</div>
 
 	    	<div id = r2>
-	    			    	<a href = 'computer_science.php' style = 'color: black; text-decoration: none;'>Historical</a>	
+	    			    	<a href = 'historical.php' style = 'color: black; text-decoration: none;'>Historical</a>	
 
 	    	</div>
 
@@ -125,7 +190,7 @@
 		<div id = 'center' style="margin-top: 5px; margin-left: 6px; overflow: auto;">
 		<form action="book_view.php" >  
 	<?php
-		$db = mysqli_connect("databases.000webhost.com", "id11408099_filmactionbd1", "filmactionbd@gmail.com", "id11408099_books");
+		$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "books");
 		$tables = ['computer_science', 'historical', 'drama'];
 		function show_item($tables, $db){
 			$t = 1;
@@ -134,7 +199,8 @@
 				$sql = "SELECT * FROM $values";
 				$result = mysqli_query($db, $sql);
 				while($row = mysqli_fetch_array($result)){
-					$p = 'images/book_images/'.$row['image'];
+                    $bimg = strtoupper($row['image']);
+					$p = 'images/book_images/'.$bimg;
 					$var = $row['bookid'];
 					$tab = $values;
 					echo "<a href = book_view.php?val=$var&cat=$tab>";
@@ -164,6 +230,7 @@
 	?>
 </form>
 		 </div>
+<font color="#968A8A" face="Quantico">
 
 <div style="">
 	    	<?php 
@@ -173,7 +240,10 @@
 			<form action='login_process.php' method='POST'>
 				<div id = 'r1'>Email : <input type='email' name='email'/></div>
 				<div id = 'r2'>Password : <input type='password' name='password'/></div>
-				<div id = 'r1'><input type='submit' name='submit' value='LogIn'/></div>
+                <br>
+                <div id='r1' style='float: left;'><a href='verify.php'>Forget Password</a></div>
+                <br>
+				<div id = 'r2' style='float=left';><input type='submit' name='submit' value='LogIn'/><br></div>
 			</form>
 		</div>
 
@@ -203,7 +273,7 @@
        
         		<div id = 'r1'>Confirm password : <input type='password' name='confirm_password'/></div>
   
-        		<div id = 'r2'>Select Image : <input type='file' name='image' required/></div>
+        		<div id = 'r2'>Select Image : <input type='file' name='image' /></div>
        
         		<div id = 'r1'><input type='submit' name='registration' value = 'Register'></div>
     		</form>
@@ -224,8 +294,7 @@
 	    			$key = array("first_name", "last_name", "email", "department", "roll", "phone_number", "address", "gender", "date_of_birth");
 	    		$email = $_SESSION['email'];
 	    		$sql = "SELECT * FROM `student_info` WHERE email = '$email'";
-				$db = mysqli_connect("databases.000webhost.com
-", "id11408099_filmactionbd	","filmactionbd@gmail.com", "id11408099_users");
+				$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
 				$profile = mysqli_fetch_array(mysqli_query($db, $sql));
 				$c = 1;
 				if(isset($_SESSION['status'])){
@@ -236,22 +305,14 @@
 	        		#echo "".$email."";	
 	        		/*'first_name", "last_name", "email", "department", "", "phone_number", "address", "gender", "date_of_birth'*/
 	
-		$db = mysqli_connect("databases.000webhost.com
-", "id11408099_filmactionbd	","filmactionbd@gmail.com", "id11408099_users");
+		$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
 	    $sql = "SELECT * FROM `student_info` WHERE email = '$email'";
 	    $result = mysqli_query($db, $sql);
 	    $ok = mysqli_fetch_array($result);
-	    $x = 'Your ID '.$ok['id'].' Your First Name '.$ok['first_name'].' Your Last Name '.$ok['last_name'].' Your Email '.$ok['email'].' Your department '.$ok['department'].' Your Roll '.$ok['roll'].' Your Address '.$ok['address'].' Your Gender '.$ok['gender'].' Your BOD '.$ok['date_of_birth'].' ';
-	    //echo $x;
-$filepath = 'images/qr/user/';
-
-include('phpqrcode/qrlib.php');
-		 QRcode::png($x,$filepath.$email.'.png');
-		# echo "";
+	    
 				echo "<div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px;'>
 			<div id = 'title'><b>Profile</b></div>";
-				echo "<div id = 'r1'><img src = 'images/users_images/$email.jpg'/ width = 150 height = 150><img src='images/qr/user/$email.png'  height=150 width=150</div>";
-
+$list = array("First Name", "Last Name", "Email", "Department", "Roll", "Phone Number", "Address", "Gender", "Date of birth");
 				foreach($key as $value){
 					if($c%2 == 0){
 					$r = "r1";
@@ -259,7 +320,8 @@ include('phpqrcode/qrlib.php');
 					else{
 						$r = "r2";
 					}
-					echo "<div id = '".$r."'>$value : $profile[$value]</div>";
+					echo "<div id = '".$r."'>".$list[$c-1].": 
+ ".$profile[$value]."</div>";
 					$c += 1;
 				}
 				echo "</div>";
@@ -272,7 +334,7 @@ include('phpqrcode/qrlib.php');
 	    
 	    
 
-
+</font>
 	    
 	    
 
@@ -288,13 +350,12 @@ include('phpqrcode/qrlib.php');
 	</div>
 <div id = "footer">
 	
-	
 	<font color="white" face="arial">
 	    	<strong><a href="contact.php">Contact</a></strong>
-	    	<strong><a href="#">Return Policies</a></strong>
-	    	<strong><a href="contact.php">Contact</a></strong>
-	    	<strong><a href="#">Contact</a></strong>
-	    	<strong><a href="#">Refund Policy</a></strong>
+	    	<strong><a href="terms.php#tos">Terms of Service</a></strong>
+	    	<strong><a href="terms.php#Returns">Return Policies</a></strong>
+	    	<strong><a href="terms.php#refund">Refund Policy</a></strong>
+            <strong><a href="news.php">News</a></strong>
 	    	<br /></font>
 	    	<strong>Dhaka Polytechnic Institute</strong>
 	    	<br />
@@ -302,3 +363,40 @@ include('phpqrcode/qrlib.php');
 	    	
 	    	?>)</strong>
 	    </div>
+
+
+<!-- process in work for search -->
+
+<script>
+var name = "<?php 
+if(isset($_SESSION['status'])){
+	        		if($_SESSION['status'] == "on"){
+	        			$email = $_SESSION['email'];
+$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
+	    $sql = "SELECT * FROM student_info WHERE email = '$email'";
+	    $result = mysqli_query($db, $sql);
+	    $ok = mysqli_fetch_array($result);
+	    echo $ok['first_name']." ".$ok['last_name'];
+}
+}
+else
+{
+	echo 'Guest';
+}
+?>";
+  var arr = ["Hello "+ name+"!", "Explore New Books By Book Name, Writer Name or Publisher Name"];
+  var x = Math.floor(Math.random() * 2);
+
+  var i = 0;
+  var text = arr[x];
+  function animSearchBox(){
+    i+=1;
+    var subText = text.slice(0, i);
+    var d = document.getElementById('sb').placeholder  = subText+"|";
+    if(i>=text.length){
+    	text = arr[x];
+       i = 0;
+    }
+}
+setInterval(animSearchBox, 200);
+</script>

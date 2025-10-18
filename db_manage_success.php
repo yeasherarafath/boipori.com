@@ -1,9 +1,14 @@
+<?php
+session_start();
+?>
 <html>
     <head>
         <title>
             Home
         </title>
         <link rel="stylesheet" type="text/css" href="style.css" />
+                <link rel="icon" type="image/png" sizes="16*16"  href="/images/logo/favicon.png">
+
     </head>
     <body>
 
@@ -16,6 +21,7 @@
                                 <input type="submit" name="submit" value = "Search" style = "background-color: white;">
                         </form></div></div> 
 <?php
+$adming = "admin@boipori.com";
 if($email!=$admin)
                 {
                   echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
@@ -42,12 +48,12 @@ if($email!=$admin)
       $fileTmpName  = $_FILES['image']['tmp_name'];
 
        $uploadDirectory = "/images/book_images/";
-       $uploadPath = $currentDir . $uploadDirectory . basename($book_name.'.jpg');
+       $uploadPath = $currentDir . $uploadDirectory . basename(strtoupper($book_name).'.JPG');
            
 $ok= move_uploaded_file($fileTmpName, $uploadPath);
 
         //connect to database.
-        $db = new mysqli("localhost", "root", "",'books');
+        $db = new mysqli("localhost", "yeasherarafath","@*yeasherarafath#", "books");
         if($db->connect_error)
         {
           
@@ -62,7 +68,7 @@ else
 <div id="Errchk">
         <b>
 <?php
-$sql='Null';
+
 echo '<br>';
         //sql for insert into database.
 if(empty($book_name) || empty($writter_name) || empty($description) ||  empty($price) || empty($tablename) ||(!$fileName))
@@ -108,7 +114,12 @@ else
         <?php
         if($db->query($sql)===TRUE)
 {
-        echo "<font color=black>Success!<br>Book</font><b><font color=red> ".$book_name."</font></b> <font color=black>Added INTO ".$tablename." Table</font>" ;;
+        echo "<font color=black>Success!<br>Book</font><b><font color=red> ".$book_name."</font></b> <font color=black>Added INTO ".$tablename." Table</font>" ;
+        echo "<script>
+         setTimeout(function(){
+            window.location.href = 'index.php';
+         }, 5000);
+      </script>";
 }
 else
 {
@@ -125,3 +136,27 @@ $db->close();
         </div>
 </center>
 </body></html>
+<div id ="payment-icon">
+	<font face="Arial">We accept payment via</font>
+	<img style="width: 30px" src="images/payment/cod.webp">
+	<img style="width: 55px" src="images/payment/bkash.webp">
+	<img style="width: 60px" src="images/payment/visa.webp">
+	<img style="width: 40px" src="images/payment/master-card.webp">
+	<img style="width: 50px" src="images/payment/rocket.webp">
+	</div>
+	<div id = "footer">
+	
+	<div id = "footer">
+	
+	<font color="white" face="arial">
+	    	<strong><a href="contact.php">Contact</a></strong>
+	    	<strong><a href="terms.php#tos">Terms of Service</a></strong>
+	    	<strong><a href="terms.php#Returns">Return Policies</a></strong>
+	    	<strong><a href="terms.php#refund">Refund Policy</a></strong>
+	    	<br /></font>
+	    	<strong>Dhaka Polytechnic Institute</strong>
+	    	<br />
+	    	<strong>All Rights Reserves (<?php echo "2017 - ".date("Y"); 
+	    	
+	    	?>)</strong>
+	    </div>

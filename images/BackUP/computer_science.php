@@ -1,0 +1,264 @@
+<?php session_start();
+?>
+
+<html>
+    <head>
+        <title>
+            Computer Science 
+        </title>
+        <link rel="stylesheet" type="text/css" href="style.css" />
+                <link rel="icon" type="image/png" sizes="16*16"  href="/images/logo/favicon.png">
+
+    </head>
+    <body>
+
+      <div id = "header">
+        <a href="index.php"><img src="images/logo/logo1.png" height="70" width="70" style = "float: left;"/></a>
+        <div id = "search_box">
+          <form action="search_result.php" method = "GET">
+            
+<input type="ala" name="oka" placeholder="Search" placeholder="Search" Value="search">
+            <input type="submit" name="submit" value = "Search" style = "background-color: white;">
+
+
+        <?php 
+          if(!isset($_SESSION['status']) or $_SESSION['status'] == 'off'){
+                echo "
+              <span style = 'float: right; padding: 5px; border: 1px solid #e7e2e2;margin: 5px;'>
+
+              <a href = 'registration.php' style = 'text-decoration: none; color: white;'>Registration</a>
+            </span>
+                 <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
+              <a href = 'login.php' style = 'text-decoration: none; color: white;'>LogIn</a>
+            </span>";
+            
+          }
+          else{
+            $email = $_SESSION['email'];
+            echo "</span>
+                 <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
+              <a href = 'log_out.php' style = 'text-decoration: none; color: white;'>LogOut ($email)</a>
+            </span>";
+          }
+        ?>
+
+
+            <br />
+
+            <span id = "ran_qac" style = "font-size: 13px; font-family: Segoe Script"></span>
+          </form>
+        </div>  <font color="#968A8A" face="Quantico">
+
+        <?php 
+          if(isset($_SESSION['status'])){
+              if($_SESSION['status'] == "on"){
+                $email = $_SESSION['email'];
+                echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li><a href = 'indrx.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
+            }
+          }
+        ?>
+      </div></font>
+      <!--- Book LINK Adder  Form Action---->
+ <form action="book_view.php" > 
+<div id = 'h1' style='height: 100px; margin: 0px;'><?php
+		$db = mysqli_connect("localhost", "id11408099_filmactionbd1", "filmactionbd@gmail.com", "id11408099_books");
+		$tables = ['computer_science'];
+			foreach($tables as $values){
+				$sql = "SELECT * FROM $values";
+				$result = mysqli_query($db, $sql);
+				$cc = 1;
+				while($row = mysqli_fetch_array($result)){$p = 'images/book_images/'.$row['image'];
+				$var = $row['bookid'];
+					$tab = $values;
+						
+					$p = 'images/book_images/'.$row['image'];
+					$var = $row['bookid'];
+					$tab = $values;
+					echo "<a href = book_view.php?val=$var&cat=$tab>";
+					//echo "<div id = 'h1' style = 'width: 32%; float: left;'>";
+					echo "<img src = '$p' style = 'border: 1px solid black; border-radius: 100%; margin: 10px; display: inline; position: relative; left: 14%;' width = 6% height = 80% /></a>";
+					//echo '</div>';
+					$cc += 1;
+					if ($cc ==11){
+						break;
+					}
+					
+					}
+				}
+
+		?></div></form>
+				
+
+      <div id = h1 style = "float: left; width: 25%; margin-left: 0px;"> 
+        <div id = "title"><b>Book Catagorys</b></div>
+
+        <div id = r1>
+          <a href = 'computer_science.php' style = 'color: black; text-decoration: none;'>Computer Science</a>
+        </div>
+
+        <div id = r2>
+                  <a href = 'historical.php' style = 'color: black; text-decoration: none;'>Historical</a>  
+
+        </div>
+
+        <div id = r1>
+                    <a href = 'drama.php' style = 'color: black; text-decoration: none;'>Drama</a>
+
+        </div>
+
+        <div id = r2>
+          Science Fiction
+        </div>
+
+        <div id = r1>
+          Buisness
+        </div>
+
+    </div>
+
+    <div id = 'center' style="margin-top: 5px; margin-left: 6px; overflow: auto;">  
+  <?php
+    $db = mysqli_connect("localhost", "id11408099_filmactionbd1", "filmactionbd@gmail.com", "id11408099_books");
+    $tables = ['computer_science'];
+    function show_item($tables, $db){
+      $t = 1;
+      $r_c = 1;
+      foreach($tables as $values){
+        $sql = "SELECT * FROM $values";
+        $result = mysqli_query($db, $sql);
+        while($row = mysqli_fetch_array($result)){
+          #book adder variable place
+          $p = 'images/book_images/'.$row['image'];
+          #$p = 'images/book_images/'.$row['image'];
+          $var = $row['bookid'];
+          $tab = $values;
+          echo "<a href = book_view.php?val=$var&cat=$tab>";
+
+          echo "<div id = 'h1' style = 'width: 31%; float: left; height: 340px; overflow: auto;'>";
+          echo "<img src = '$p' style = 'border: 1px solid powderblue; border-radius: 5px; margin: 5px; margin-left: 17%;' width = 60% height = 50%/>";
+          echo "<div id = 'r2'>"."Book Name : ".$row['book_name']."</div>";
+          echo "<div id = 'r1'>"." Writer Name : ".$row['writter_name']."</div>";
+          echo "<div id = 'r1'>"." Price : ".$row['price']. " Taka"."</div>";
+          echo '</div>';
+          echo "</a>";
+          if($t == 3){
+            //echo "<hr />";
+            $t = 0;
+          }
+          $t += 1;
+          $r_c += 1;
+          }
+        }
+        
+      }
+
+
+    
+
+    show_item($tables, $db);
+
+  ?>
+
+     </div>
+
+
+        <?php 
+          if(!isset($_SESSION['status']) or $_SESSION['status'] == 'off'){
+                echo "    <div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px; '>
+      <div id = 'title'><b>LogIn</b></div>
+      <form action='login_process.php' method='POST'>
+        <div id = 'r1'>Email : <input type='email' name='email'/></div>
+        <div id = 'r2'>Password : <input type='password' name='password'/></div>
+        <div id = 'r1'><input type='submit' name='submit' value='LogIn'/></div>
+      </form>
+    </div>
+
+        <div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px;'>
+      <div id = 'title'><b>Registration</b></div>
+      <form method='post' action = 'registration_success.php' enctype='multipart/form-data'>
+            <input type='hidden' name='size' value='1000000'>
+            <div id = 'r1'>First Name : <input type='text' name='first_name'/></div>
+
+            <div id = 'r2'>Last Name : <input type='text' name='last_name'/></div>
+
+            <div id = 'r1'>Email : <input type='email' name='email'/></div>
+   
+            <div id = 'r2'>Department : <input type='text' name='department'/></div>
+
+            <div id = 'r1'>Roll No : <input type='number' name='roll'/></div>
+   
+            <div id = 'r2'>Phone Number : <input type='number' name='phone_number'/></div>
+   
+            <div id = 'r1'>Address : <input type='text' name='address'/></div>
+   
+            <div id = 'r2'>Gender : <input type='radio' name='gender' value='male' /> Male : <input type='radio' name='gender' value='female' /> Female</div>
+
+            <div id = 'r1'>Date of birth (please use this formate : '5/4/1995') : <input type='text' name='date_of_birth'/> </div>
+    
+            <div id = 'r2'>Password : <input type='password' name='password'/></div>
+       
+            <div id = 'r1'>Confirm password : <input type='password' name='confirm_password'/></div>
+  
+            <div id = 'r2'>Select Image : <input type='file' name='image_name'/></div>
+       
+            <div id = 'r1'><input type='submit' name='registration' value = 'Register'></div>
+        </form>
+    </div>
+";
+            
+          }
+          else{
+
+          echo "<div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px;'>
+      <div id = 'title'><b>Tools</b></div>";
+      echo "<div id = 'r1'><a href = 'profile.php' style = 'color: black; text-decoration: none;'>Profile</a></div>
+      <div id = 'r2'>Notification</div>
+      <div id = 'r1'><a href = 'contact.php' style = 'color: black; text-decoration: none;'>Request</a></div>
+      <div id = 'r1'><a href = 'contact.php' style = 'color: black; text-decoration: none;'>Contact Us</a></div>
+      <div id = 'r2'><a href = 'log_out.php' style = 'text-decoration: none; color: black';>LogOut</a></div>";
+      echo "</div>";
+            $key = array("first_name", "last_name", "email", "department", "roll", "phone_number", "address", "gender", "date_of_birth");
+          $email = $_SESSION['email'];
+          $sql = "SELECT * FROM `student_info` WHERE email = '$email'";
+        $db = mysqli_connect("localhost", "id11408099_filmactionbd","filmactionbd@gmail.com", "id11408099_users");
+        $profile = mysqli_fetch_array(mysqli_query($db, $sql));
+        $c = 1;
+        echo "<div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px;'>
+      <div id = 'title'><b>Profile</b></div>";
+        echo "<div id = 'r1'><img src = 'images/users_images/$email.jpg'/ width = 150 height = 150></div>";
+        foreach($key as $value){
+          if($c%2 == 0){
+          $r = "r1";
+          }
+          else{
+            $r = "r2";
+          }
+          echo "<div id = '".$r."'>$value : $profile[$value]</div>";
+          $c += 1;
+        }
+        echo "</div>";
+        }
+        ?>
+
+
+
+
+     
+
+
+    </body>
+</html>
+<div id = "footer">
+	
+	<font color="white" face="arial">
+	    	<strong><a href="contact.php">Contact</a></strong>
+	    	<strong><a href="terms.php#tos">Terms of Service</a></strong>
+	    	<strong><a href="terms.php#Returns">Return Policies</a></strong>
+	    	<strong><a href="terms.php#refund">Refund Policy</a></strong>
+	    	<br /></font>
+	    	<strong>Dhaka Polytechnic Institute</strong>
+	    	<br />
+	    	<strong>All Rights Reserves (<?php echo "2017 - ".date("Y"); 
+	    	
+	    	?>)</strong>
+	    </div>

@@ -12,9 +12,8 @@
 			$email = $_POST['email'];
 			$password = $_POST['password'];
 			#echo $password;
-			$sql = "SELECT * FROM `student_info` WHERE email = '$email' AND password = '$password'";
-			$db = mysqli_connect("databases.000webhost.com
-", "id11408099_filmactionbd	","filmactionbd@gmail.com", "id11408099_users");
+	$sql = "SELECT * FROM `student_info` WHERE email = '$email' AND password = '$password'";
+			$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
 			$result = mysqli_query($db, $sql);
 	    $ok = mysqli_fetch_array($result);
 	    #echo $ok['password'];
@@ -27,10 +26,19 @@
       
 				header('Refresh: 1.5;URL=index.php');
 				echo "<div id='Errchk'><br><center> <img src=images/logo/success.gif > </center></div>";
+               $email = $_SESSION['email'];
+	    $profile = $ok;
+	    $name =$profile["first_name"]." ".$profile["last_name"] ;
+	    $date = date("d-m-Y");
+	    $day = date("l");
+	    $time  =date("h:i:sa");
+	$myfile = fopen("log.php", "a");
+fwrite($myfile,"<tr><td> ".$name."</td><td> Logged In</td><td> ".$day." </td><td> ".$date." </td><td> ".$time."</td><br>".PHP_EOL);
+
 			}
 			else{
 				header('Refresh: 5;URL=index.php');
-				echo "<div id='Errchk'>Wrong Input<br> You Will Redirect Within <img src=images/logo/timer.gif width=2% height=2%> Sec</div>";
+				echo "<div id='Errchk'><img src='images/logo/warning1.png' width=10% height='8%'>Wrong Input<br> You Will Redirect Within <img src=images/logo/timer.gif width=2% height=2%> Sec</div>";
 
 				
 			}

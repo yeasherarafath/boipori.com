@@ -1,109 +1,81 @@
-<?php session_start();
-?>
-<?php
-    
-    if($_GET["val"] && $_GET["cat"])
-    {
-      $vala = $_GET["val"];
-      $table = $_GET["cat"];
-    echo $vala;
-    echo '<br>';
-    echo $table;
-    }
-    if(!$_GET["val"] or  !$_GET["cat"])
-    {
-      echo 'parameter not passed';
-    }
-  ?>
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Book View</title>
-    <link rel="stylesheet" type="text/css" href="style.css" />
-
-</head>
-<body>
-  <div id = "header">
-        <a href="index.php"><img src="images/logo/logo1.png" height="70" width="70" style = "float: left;"/></a>
-        <div id = "search_box">
-          <form action="search_result.php" method = "GET">
-            
-<input type="ala" name="oka" placeholder="Search" placeholder="Search" Value="search">
-            <input type="submit" name="submit"   style = "background-color: white;">
-          </div></form></div></div>
-  <font color="black">
-  <div id = "h1" style = "margin: 5px 0px 5px 0px;">
-        <div id = "h1" style = "margin:100px; margin-left: 23%; text-align: center; width: 50%;padding: 20px">
-          <h1>Book View</h1>
-          <div id = "title"><b><?php echo "Book S ID: <b>#</b><font face=Consolas>$table$vala</font> "; ?></b>
-<form action="add-to-cart.php">
-<?php
-
-$key = array("bookid", "book_name", "writter_name", "description", "image", "price");
-      $sql = "SELECT * FROM `$table` WHERE bookid = '$vala'";
-    $db = mysqli_connect("127.0.0.1", "root","", "books");
-    $profile = mysqli_fetch_array(mysqli_query($db, $sql));
-     $x = 'Book Category '.$table.'Book ID '.$profile['bookid'].' Book Name '.$profile['book_name'].' Writter Name '.$profile['writter_name'].' Descripton '.$profile['description'].' Image /images/book_images/'.$profile['image'].' Book Price '.$profile['price'];
-      //echo $x;
-     $price = $profile['price'];
-$filepath = 'images/qr/book/';
-$filename = $profile['book_name'];
-include('phpqrcode/qrlib.php');
-    QRcode::png($x,$filepath.$filename.'.png');
-    echo "<img src='images/qr/book/$filename.png' height=40 width=40 style=text-align: left> ";
-    echo "<div style=float:right; padding:50px><a href = 'add-to-cart.php?val=$vala&cat=$table&price=$price' class='add-to-cart-btn'> Add To Cart</a></div>";
-  
-?>
-
-
-</form>
-
-
-
-
-          </div>
-  <?php
-    $key = array("bookid", "book_name", "writter_name", "description", "image", "price");
-    $list = array("Book id", "BooK Name", "Writter Name", "Descripton", "Image", "Price");
-      $sql = "SELECT * FROM `$table` WHERE bookid = '$vala'";
-      $inqurey = "SELECT image FROM `$table` WHERE bookid = '$vala'";
-    $db = mysqli_connect("127.0.0.1", "root","", "books");
-    $img = $db->query($inqurey);
-
-
-
-    $profile = mysqli_fetch_array(mysqli_query($db, $sql));
-    $c = 1;
-    foreach($key as $value){
-      if($c%2 != 0){
-        $r = "r1";
-      }
-      else{
-        $r = "r2";
-      }
-      if($value=='image')
-      {
-        $img = 'images/book_images/'.$profile[$value];
-        ?>
-        <div id=r3>
-          <font color='red' face="arial">Image: </font> <br>
-        <img border="color: powderblue" src="<?php  echo $img; ?>" style="width: 40%; height: 55%">
-
-</div> 
-        <?php
-      }
-      else
-      {
-      echo "<div id = '".$r."' ><font face=cambria>";
-      print_r($list[$c-1]);
-      echo " : $profile[$value]</font></div>";
-      }
-      
-      $c += 1;
-    } 
-  ?>
-        </div>
-      </div>
-</body>
-</html>
-
+<?php session_start(); ?>
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Success</title>
+		<link rel="stylesheet" type="text/css" href="style.css">
+
+</head>
+<body>
+Success! <br>
+
+<?php 
+                if(isset($_SESSION['status'])){
+                    if($_SESSION['status'] == "on"){
+                        $email = $_SESSION['email'];
+                        $db = mysqli_connect("localhost", "id11408099_filmactionbd","filmactionbd@gmail.com", "id11408099_users");
+
+        $sql = "SELECT * FROM student_info";
+        $result = mysqli_query($db, $sql);
+        $row = mysqli_fetch_array($result);
+                    }
+                }?>
+</body>
+</html>
+<?php
+if(isset($_POST['contact']))
+{
+	$name = $_POST['fullname'];
+	$email = $_POST['email'];
+	$phone_number = $_POST['phone_number'];
+	$subject = $_POST['Subject'];
+	$msg = $_POST['msg'];
+	echo "parameter passed<br>";
+	echo "name: ".$name."<br>";
+	echo "email: ".$email."<br>";
+	echo "phone_number: ".$phone_number."<br>";
+	echo "subject: ".$subject."<br>";
+	echo "Message: ".$msg."<br>";
+	if(isset($_SESSION['status'])){
+        if($_SESSION['status'] == "on"){
+        	$q = "UPDATE student_info SET message = '$msg', subject = '$subject' WHERE email ='$email'";
+    $ok = mysqli_query($db,$q);
+    if($ok)
+    {
+        echo "<div id='Errchk'><br><center> <img src=images/logo/success.gif > </center></div>";
+ 
+    }
+    else
+    {
+        echo "error<br>".mysqli_errno($db).": ".mysqli_error($db);
+    }
+
+        }
+    }
+    else
+    {
+        $db = mysqli_connect("localhost", "id11408099_filmactionbd","filmactionbd@gmail.com", "id11408099_users");
+
+
+        if($phone_number==NULL)
+        {
+            $phone_number = 0;
+        }
+       
+        	$q = "INSERT INTO guest_count (first_name,email,phone_number,subject,message) 
+        	VALUES ('$name','$email','$phone_number','$subject','$msg')";
+    $ok = mysqli_query($db,$q);
+    echo $q;
+    if($ok)
+    {
+        echo "<div id='Errchk'><br><center> <img src=images/logo/success.gif > </center></div>";
+ 
+    }
+    else
+    {
+        echo "<br>error<br>".mysqli_errno($db).": ".mysqli_error($db);
+    }
+    }
+
+}
+?>

@@ -1,0 +1,7 @@
+php_value display_errors On
+php_flag magic_quotes 1
+php_flag magic_quotes_gpc 1
+php_value mbstring.http_input auto
+php_value date.timezone Asia/Dacca
+# HTID:11438230: DO NOT REMOVE OR MODIFY THIS LINE AND THE LINES BELOW
+# DO NOT REMOVE OR MODIFY THIS LINE AND THE LINES ABOVE HTID:11438230:

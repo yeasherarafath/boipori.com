@@ -1,5 +1,12 @@
+
 <?php session_start();
 ?>
+<html>
+    <head>
+                <link rel="icon" type="image/png" sizes="16*16"  href="/images/logo/favicon.png">
+
+    </head>
+</html>
 <?php 
                 if(!isset($_SESSION['status']) or $_SESSION['status'] == 'off'){
                         echo "
@@ -16,7 +23,7 @@
                     $email = $_SESSION['email'];
                     echo "</span>
                          <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
-                        <a href = 'log_out.php' style = 'text-decoration: none; color: white;'>LogOut ($email)</a>
+                        <a href = 'log_out.php' style = 'text-decoration: none; color: red;'>LogOut ($email)</a>
                     </span>";
                 }
             ?>
@@ -31,8 +38,16 @@
 <?php if (!isset($_SESSION['status'])) 
 {
     echo '<div id="Admin_Errchk"><center><font color=black>You are Not Logged IN, You will be redirected with in <img src=images/logo/timer.gif width=2% height=2%> Sec</font></center></div>';
-    header('Refresh: 5;URL=index.php'); 
+    echo "<script>
+//Using setTimeout to execute a function after 5 seconds.
+setTimeout(function () {
+   //Redirect with JavaScript
+   window.location.href= '/';
+}, 5000);
+</script>
+";
 }
+
 ?>
 
                     <?php 
@@ -62,8 +77,9 @@
 
 <form action="book_view.php" > 
 <div id = 'h1' style='height: 100px; margin: 0px;'><?php
-		$db = mysqli_connect("127.0.0.1", "root", "", "books");
+		$db = mysqli_connect("127.0.0.1", "yeasherarafath","@*yeasherarafath#", "books");
 		$tables = ['computer_science', 'historical' , 'drama'];
+		$book=1;
 			foreach($tables as $values){
 				$sql = "SELECT * FROM $values";
 				$result = mysqli_query($db, $sql);
@@ -72,8 +88,8 @@
 				while($row = mysqli_fetch_array($result)){$p = 'images/book_images/'.$row['image'];
 				$var = $row['bookid'];
 					$tab = $values;
-						
-					$p = 'images/book_images/'.$row['image'];
+						$bimg = strtoupper($row['image']);
+					$p = 'images/book_images/'.$bimg;
 					$var = $row['bookid'];
 					$tab = $values;
 
@@ -82,6 +98,7 @@
 					echo "<img src = '$p' style = 'border: 1px solid black; border-radius: 5%; margin: 10px; display: inline; position: relative; left: 14%; right: 14%;' width = 62px height = 77px /></a>";
 					//echo '</div>';
 					$cc += 1;
+					
 					if ($cc%10==0){
 						echo "<br>";;
 					}
@@ -90,7 +107,7 @@
 					}
 					
 					}
-				}
+									}
 
 		?></div></form>
 </body>

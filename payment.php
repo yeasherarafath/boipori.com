@@ -18,237 +18,238 @@
       echo 'parameter not passed';
     }
   ?>
-  <html>
+<html>
     <head>
         <title>
             Payment
         </title>
         <link rel="stylesheet" type="text/css" href="style.css" />
+        <link rel="icon" type="image/png" sizes="16*16"  href="/images/logo/favicon.png">
+        <link href="https://fonts.googleapis.com/css?family=Titillium+Web&display=swap" rel="stylesheet">
+
+
     </head>
     <body>
 
-      <div id = "header">
-        <a href="index.php"><img src="images/logo/logo1.png" height="70" width="70" style = "float: left;"/></a>
-        <div id = "search_box">
-          <form action="search_result.php" method = "GET">
-            
+	    <div id = "header">
+	    	<a href="index.php"><img src="images/logo/logo1.png" height="90" width="90" style = "float: left;"/></a>
+	    	<div id = "search_box">
+	    		<form action="search_result.php" method = "GET">
+	    			
 <input type="ala" name="oka" placeholder="Search" placeholder="Search" Value="search">
-            <input type="submit" name="submit"   style = "background-color: white;">
-<div id ="payment-icon">
-  <font face="Arial">We accept payment via</font>
-  <img style="width: 30px" src="images/payment/cod.webp">
-  <img style="width: 55px" src="images/payment/bkash.webp">
-  <img style="width: 60px" src="images/payment/visa.webp">
-  <img style="width: 40px" src="images/payment/master-card.webp">
-  <img style="width: 50px" src="images/payment/rocket.webp">
-  </div>
-
-        <?php 
-          if(!isset($_SESSION['status']) or $_SESSION['status'] == 'off'){
-                echo "
-              <span style = 'float: right; padding: 5px; border: 1px solid #e7e2e2;margin: 5px;'>
-
-              <a href = 'registration.php' style = 'text-decoration: none; color: black;'>Registration</a>
-            </span>
-                 <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
-              <a href = 'login.php' style = 'text-decoration: none; color: black;'>LogIn</a>
-            </span>";
-            
-          }
-          else{
-            $email = $_SESSION['email'];
-            echo "</span>
-                 <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
-              <a href = 'log_out.php' style = 'text-decoration: none; color: white;'>LogOut ($email)</a>
-            </span>";
-          }
-        ?>
+	    			<input type="submit" name="submit"   style = "background-color: white;">
 
 
-            <br />
+	    	<?php 
+	    		if(!isset($_SESSION['status']) or $_SESSION['status'] == 'off'){
+	        			echo "
+	    				<span style = 'float: right; padding: 5px; border: 1px solid #e7e2e2;margin: 5px;'>
 
-            <span id = "ran_qac" style = "font-size: 13px; font-family: Segoe Script"></span>
-          </form>
-        </div>  
-        <?php 
-          if(isset($_SESSION['status'])){
-              if($_SESSION['status'] == "on"){
-                $email = $_SESSION['email'];
-                $admin = 'admin@boipori.com';
-                if($email!=$admin)
-                {
-                  echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
-                }
-                else
-                {
-                  echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li>Home</li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
-                }
-            }
-          }
-        ?>
-      </div>
+	    				<a href = 'registration.php' style = 'text-decoration: none; color: white;'>Registration</a>
+	    			</span>
+	        			 <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
+	    				<a href = 'login.php' style = 'text-decoration: none; color: white;'>LogIn</a>
+	    			</span>";
+	    			
+	    		}
+	    		else{
+	    			$email = $_SESSION['email'];
+	    			echo "</span>
+	        			 <span style='float: right; padding: 5px; border: 1px solid #e7e2e2; margin: 5px;'>
+	    				<a href = 'log_out.php' style = 'text-decoration: none; color: white;'>LogOut ($email)</a>
+	    			</span>";
+	    		}
+	    	?>
 
-       
-<div id = 'h1' style='height: 100px; margin: 0px;'>
-      <div id = h1 style = "float: left; width: 25%; margin-left: 0px;"> 
-        <div id = "title"><b>Book Catagorys</b></div>
 
-        <div id = r1>
-          <a href = 'computer_science.php' style = 'color: black; text-decoration: none;'>Computer Science</a>
-        </div>
+	    			<br />
 
-        <div id = r2>
-                  <a href = 'computer_science.php' style = 'color: black; text-decoration: none;'>Historical</a>  
+	    			<span id = "ran_qac" style = "font-size: 13px; font-family: Segoe Script"></span>
+	    		</form>
+	    	</div>	    <font color="#968A8A" face="Quantico">
 
-        </div>
+	    	<?php 
+	    		if(isset($_SESSION['status'])){
+	        		if($_SESSION['status'] == "on"){
+	        			$email = $_SESSION['email'];
+	        			$admin = 'admin@boipori.com';
+	        			if($email!=$admin)
+	        			{
+	        				echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li></ul>";
+	        			}
+	        			else
+	        			{
+	        				echo "<a href = 'profile.php'><img src = 'images/users_images/$email.jpg' width = 50;height = 50 style = 'margin-left: 5px; float: left;'/></a> <ul style = 'text-align: center;'><li><a href = 'index.php' style = 'color: white; text-decoration: none;'>Home</a></li><li><a href = 'profile.php' style = 'color: white; text-decoration: none;'>Profile</a></li><li>Notification</li><li>Request</li><li><a href = 'contact.php' style = 'color: white; text-decoration: none;'>Contact</a></li><li><a href = 'db_manage.php' style = 'color: white; text-decoration: none;'>DB Manageme</a></li></ul>";
+	        			}
+	    			}
+	    		}
+	    	?></font>
+	    </div>
 
-        <div id = r1>
-                    <a href = 'drama.php' style = 'color: black; text-decoration: none;'>Drama</a>
+		  <form action="book_view.php" > 
+<div id = 'h1' style='height: 100px; margin: 0px;'><?php
+		$db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "books");
+		$tables = [$table];
+			foreach($tables as $values){
+				$sql = "SELECT * FROM $values";
+				$result = mysqli_query($db, $sql);
+				$cc = 1;
+				while($row = mysqli_fetch_array($result))
+					{$p = 'images/book_images/'.$row['image'];
+				$var = $row['bookid'];
+					$tab = $values;
+						$bimg = strtoupper($row['image']);
+					$p = 'images/book_images/'.$bimg;
+					$var = $row['bookid'];
+					$tab = $values;
+					echo "<a href = book_view.php?val=$var&cat=$tab>";
+					//echo "<div id = 'h1' style = 'width: 32%; float: left;'>";
+					echo "<img src = '$p' style = 'border: 1px solid black; border-radius: 100%; margin: 10px; display: inline; position: relative; left: 14%;' width = 6% height = 80% /></a>";
+					//echo '</div>';
+					$cc += 1;
+					if ($cc ==10){
+						break;
+					}
+					
+					}
+			}
 
-        </div>
+		?></div></form>
+		  <div id ="payment-icon">
+	<font face="Arial">We accept payment via</font>
+	<img style="width: 30px" src="images/payment/cod.webp">
+	<img style="width: 55px" src="images/payment/bkash.webp">
+	<img style="width: 60px" src="images/payment/visa.webp">
+	<img style="width: 40px" src="images/payment/master-card.webp">
+	<img style="width: 50px" src="images/payment/rocket.webp">
+	</div>
 
-        <div id = r2>
-          Science Fiction
-        </div>
+	    <div id = h1 style = "font-family: 'Titillium Web', sans-serif;
+ float: left; width: 25%; margin-left: 0px;"> 
+	    	<div id = "title"><b>Book Catagorys</b></div>
 
-        <div id = r1>
-          Buisness
-        </div>
+	    	<div id = r1>
+	    		<a href = 'computer_science.php' style = 'color: black; text-decoration: none;'>Computer Science</a>
+	    	</div>
 
-    
-</div>
-    <div id = 'center1' style="margin-top: 5px; margin-left: 6px; overflow: auto;">
- <center><font face="arial"><br>
-  <br>
-  <br>
-  <br>
-  <br>
-<?php
+	    	<div id = r2>
+	    			    	<a href = 'computer_science.php' style = 'color: black; text-decoration: none;'>Historical</a>	
+
+	    	</div>
+
+	    	<div id = r1>
+	    			    		<a href = 'drama.php' style = 'color: black; text-decoration: none;'>Drama</a>
+
+	    	</div>
+
+	    	<div id = r2>
+	    		Science Fiction
+	    	</div>
+
+	    	<div id = r1>
+	    		Buisness
+	    	</div>
+
+		</div>
+
+		<div id = 'center1' style="margin-top: 5px; margin-left: 6px; overflow: auto;">
+		    <div style=padding-left: 100px>
+          <center><font face=Arial size=5>Order Details</font><br></center><br>
+		    <?php
 if(isset($_SESSION['status'])){
               if($_SESSION['status'] == "on"){
                 $email = $_SESSION['email'];
 
-                $db = mysqli_connect("127.0.0.1", "root","", "users");
+                $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "users");
       $sql = "SELECT * FROM `student_info` WHERE email = '$email'";
       $result = mysqli_query($db, $sql);
       $ok = mysqli_fetch_array($result);
       $sql = "SELECT * FROM `$table` WHERE bookid = '$vala'";
       $inqurey = "SELECT image FROM `$table` WHERE bookid = '$vala'";
-    $db = mysqli_connect("127.0.0.1", "root","", "books");
+    $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "books");
     $profile = mysqli_fetch_array(mysqli_query($db, $sql));
-      echo "Dear Customer $ok[1] You Have Selected ".$profile['book_name']."<br>";
-echo "<img src='images/book_images/".$profile['book_name'].".jpg' width=20%><br>";
-              echo "Price <b> ".$profile['price']."</b><br>";
+      echo "<center>Dear Customer $ok[1] You Have Selected ".$profile['book_name']." by ".$profile['writter_name']."<br>";
+                    $bimg = strtoupper($row['image']);
+      $img = "images/book_images/".$bimg;
+      ?>
+        <img border="color: powderblue" src="<?php  echo $img; ?>" style="width: 40%; height: 33%">
+</center>
+             <?php echo "Price <b>".$profile['price']."</b><br>";
+              $p = $profile['price'];
+              $sc = $p*(40/100);
+              $t = $sc + $p;
+              echo "<center>Shipping Charge <b> ".$sc."</b><br></font>";
+              echo "Total Charge <b> ".$t."</b><br></font></center>";
+//echo "<div style=float:right; padding:50px><a href = '' class='add-to-cart-btn'> Pay ".$t."Tk</a></div>";
 
               }
             }
             else
             {
                $sql = "SELECT * FROM `$table` WHERE bookid = '$vala'";
-      $inqurey = "SELECT image FROM `$table` WHERE bookid = '$vala'";
-    $db = mysqli_connect("127.0.0.1", "root","", "books");
-    $profile = mysqli_fetch_array(mysqli_query($db, $sql));
-              echo "Dear Guest You Have Selected ".$profile['book_name']."<br>";
-              echo "<img src='images/book_images/".$profile['book_name'].".jpg' width=20%><br>";
-              echo "Price <b> ".$profile['price']."</b><br></font></center>";
 
+    $db = mysqli_connect("localhost", "yeasherarafath","@*yeasherarafath#", "books");
+
+    $profile = mysqli_fetch_array(mysqli_query($db, $sql));
+
+              echo "<center>Dear Guest You Have Selected ".$profile['book_name']."<br>";
+              $bimg = strtoupper($row['image']);
+					$p = 'images/book_images/'.$bimg;
+
+              ?>
+              <img border="color: powderblue" src="<?php  echo $p; ?>" style="width: 40%; height: 40%"/>
+              <?php
+echo "Price <b> ".$profile['price']."TK.</b><br></font>";
+$p = $profile['price'];
+              $sc = $p*(40/100);
+              echo "Shipping Charge <b> ".$sc."TK.</b><br></font></center>";
+           
             }
 
 ?>
-<center><h1> Payment </h1>
-<ul>
-<li>Bkash</li>
-<li>Roket</li>
-<li>SureCash</li>
-</ul></center>
-     </div>
+	</div></div>
+		 </div>
 
+  <div id="aa" style="display: inline-block;">
+          <center><font face=Arial size=5>Payment Details</font><br></center><br>
+          <font color=#968A8A face="Arial">
+   <?php
+  echo "<div id='ptm'>Price</div><div id='atm'>".$price."TK.</div><br>";
+  echo "<hr>";
+  $sc="40";
+  echo "<div id='ptm'>Shipping Charge +40</div><div id='atm'>".$sc."TK.</div><br>";
+  echo "<hr>";
+  $tp = $sc + $price;
+  echo "<div id='ptm'>Total Bill </div><div id='atm'>".(int)$tp."TK.</div><br>";
+  echo "<hr>";
+echo "<div id='ptm'>Payable Bill </div><div id='atm'>".(int)$tp."TK.</div><br>";
+echo "<div id='ptmpay'><a href = 'pay.php?price=$price' class='add-to-cart-btn'> Pay ".$tp."Tk</a></div>";
 
-        <?php 
-        if(isset($_SESSION['status'])){
-          if(  $_SESSION['status'] == 'on'){
-                
-
-          echo "<div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px;'>
-      <div id = 'title'><b>Tools</b></div>";
-      echo "<div id = 'r1'><a href = 'profile.php' style = 'color: black; text-decoration: none;'>Profile</a></div>
-      <div id = 'r2'>Notification</div>
-      <div id = 'r1'><a href = 'contact.php' style = 'color: black; text-decoration: none;'>Request</a></div>
-      <div id = 'r1'><a href = 'contact.php' style = 'color: black; text-decoration: none;'>Contact Us</a></div>
-      <div id = 'r2'><a href = 'log_out.php' style = 'text-decoration: none; color: black';>LogOut</a></div>";
-      echo "</div>";
-            $key = array("first_name", "last_name", "email", "department", "roll", "phone_number", "address", "gender", "date_of_birth");
-          $email = $_SESSION['email'];
-          $sql = "SELECT * FROM `student_info` WHERE email = '$email'";
-        $db = mysqli_connect("127.0.0.1", "root","", "users");
-        $profile = mysqli_fetch_array(mysqli_query($db, $sql));
-        $c = 1;
-        if(isset($_SESSION['status'])){
-              if($_SESSION['status'] == "on"){
-                $email = $_SESSION['email'];
-              }
-            }
-              #echo "".$email.""; 
-              /*'first_name", "last_name", "email", "department", "", "phone_number", "address", "gender", "date_of_birth'*/
-  
-    $db = mysqli_connect("127.0.0.1", "root","", "users");
-      $sql = "SELECT * FROM `student_info` WHERE email = '$email'";
-      $result = mysqli_query($db, $sql);
-      $ok = mysqli_fetch_array($result);
-      $x = 'Your ID '.$ok['id'].' Your First Name '.$ok['first_name'].' Your Last Name '.$ok['last_name'].' Your Email '.$ok['email'].' Your department '.$ok['department'].' Your Roll '.$ok['roll'].' Your Address '.$ok['address'].' Your Gender '.$ok['gender'].' Your BOD '.$ok['date_of_birth'].' ';
-      //echo $x;
-$filepath = 'images/qr/user/';
-
-include('phpqrcode/qrlib.php');
-     QRcode::png($x,$filepath.$email.'.png');
-    # echo "";
-        echo "<div id = 'h1' style = 'float: right; width: 25%; margin-right: 0px;'>
-      <div id = 'title'><b>Profile</b></div>";
-        echo "<div id = 'r1'><img src = 'images/users_images/$email.jpg'/ width = 150 height = 150><img src='images/qr/user/$email.png'  height=150 width=150</div>";
-
-        foreach($key as $value){
-          if($c%2 == 0){
-          $r = "r1";
-          }
-          else{
-            $r = "r2";
-          }
-          echo "<div id = '".$r."'>$value : $profile[$value]</div>";
-          $c += 1;
-        }
-        echo "</div>";
-        }
-      }
-        else
-        {
-            echo "Hi Guest";
-        }
         ?>
-
-
-
-
+</font>
+	    
+	     </div>
       
-      
-
-
-    
-
-    </body>
-   <div id = "footer">
-  
-  
-  <font color="white" face="arial">
-        <strong><a href="contact.php">Contact</a></strong>
-        <strong><a href="#">Return Policies</a></strong>
-        <strong><a href="contact.php">Contact</a></strong>
-        <strong><a href="#">Contact</a></strong>
-        <strong><a href="#">Refund Policy</a></strong>
-        <br /></font>
-        <strong>Dhaka Polytechnic Institute</strong>
-        <br />
-        <strong>All Rights Reserves (<?php echo "2017 - ".date("Y"); 
-        
-        ?>)</strong>
-      </div>
 </html>
+<div id ="payment-icon">
+	<font face="Arial">We accept payment via</font>
+	<img style="width: 30px" src="images/payment/cod.webp">
+	<img style="width: 55px" src="images/payment/bkash.webp">
+	<img style="width: 60px" src="images/payment/visa.webp">
+	<img style="width: 40px" src="images/payment/master-card.webp">
+	<img style="width: 50px" src="images/payment/rocket.webp">
+	</div>
+<div id = "footer">
+	
+	<font color="white" face="arial">
+	    	<strong><a href="contact.php">Contact</a></strong>
+	    	<strong><a href="terms.php#tos">Terms of Service</a></strong>
+	    	<strong><a href="terms.php#Returns">Return Policies</a></strong>
+	    	<strong><a href="terms.php#refund">Refund Policy</a></strong>
+	    	<br /></font>
+	    	<strong>Dhaka Polytechnic Institute</strong>
+	    	<br />
+	    	<strong>All Rights Reserves (<?php echo "2017 - ".date("Y"); 
+	    	
+	    	?>)</strong>
+	    </div>

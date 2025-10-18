@@ -35,20 +35,34 @@
         $confirm_password = $_POST['confirm_password'];
       $currentDir = getcwd();
       $fileName = $_FILES['image']['name'];
-      $fileTmpName  = $_FILES['image']['tmp_name'];
-
+      if(!empty($fileName))
+      {
+        $fileTmpName  = $_FILES['image']['tmp_name'];
+        $imgname = $email.'.jpg';
        $uploadDirectory = "/images/users_images/";
-       $uploadPath = $currentDir . $uploadDirectory . basename($email.'.jpg');
+       $uploadPath = $currentDir . $uploadDirectory . basename($imgname);
+       $ok= move_uploaded_file($fileTmpName, $uploadPath);
+
+      }
+      else
+      {
+        if($gender == 'male')
+        {
+          $imgname = 'default_male.jpg';
+        }
+        else
+        {
+            $imgname = 'default_female.jpg';
+        }
+      }
            
-$ok= move_uploaded_file($fileTmpName, $uploadPath);
-        $db = new mysqli("databases.000webhost.com
-", "id11408099_filmactionbd ","filmactionbd@gmail.com", "id11408099_users");
+        $db = new mysqli("localhost", "yeasherarafath","@*yeasherarafath#", "users");
     
    //image will be savaed this path. as $email.jpg
  //name of image.
-
+#echo $password." ".$confirm_password;
         //connect to database.
-        if(empty($first_name) || empty($email) || empty($date_of_birth) || empty($roll) || empty($phone_number) || empty($address) || empty($gender) || $password!=$confirm_password || (!$fileName))
+        if(empty($first_name) || empty($email) || empty($date_of_birth) || empty($phone_number) || empty($address) || empty($gender) || $password!=$confirm_password )
 {
   echo ' <div id="Errchk"><img src=images/logo/error.png weight=70% height=70%>';
        if(empty($first_name))
@@ -84,10 +98,7 @@ $ok= move_uploaded_file($fileTmpName, $uploadPath);
        {
         echo'Password and Confirm Pasword Not matching';
        }
-       if(!$fileName)
-       {
-        echo '<img src=images/logo/profile.png> Error Image</div>';
-       }
+     
 
         
       
@@ -98,7 +109,18 @@ $ok= move_uploaded_file($fileTmpName, $uploadPath);
 }
 else
 {
-        $sql = "INSERT INTO `student_info`(`first_name`, `last_name`, `email`, `department`, `roll`, `phone_number`, `address`, `gender`, `date_of_birth`, `password`, `image_name`) VALUES ('$first_name', '$last_name', '$email', '$department', '$roll', '$phone_number', '$address', '$gender', '$date_of_birth', '$confirm_password', '$email.jpg')";
+	$gv = 0;
+	$v = 0;
+
+        $sql = "INSERT INTO student_info (first_name, last_name, email, department, roll, phone_number, address, gender, date_of_birth, password, image_name,visitor,gvisitor) VALUES ('$first_name', '$last_name', '$email', '$department', '$roll', '$phone_number', '$address', '$gender', '$date_of_birth', '$password', '$imgname','$v','$gv')";
+
+
+        $name =$first_name." ".$last_name ;
+      $date = date("d-m-Y");
+      $day = date("l");
+      $time  =date("h:i:sa");
+  $myfile = fopen("log.php", "a");
+fwrite($myfile,"<tr><td> ".$name."</td><td> Sign Up</td><td> ".$day." </td><td> ".$date." </td><td> ".$time."</td><br>".PHP_EOL);
         $_SESSION['status'] = "on";
         $_SESSION['email'] = $_POST['email'];
       
@@ -114,8 +136,11 @@ else
 
         echo "<div id='Errchk'><br><center> <img src=images/logo/success.gif > </center></div>";
 
-        header('Refresh: 5;URL=index.php');
-
+echo "<script>
+         setTimeout(function(){
+            window.location.href = 'index.php';
+         }, 1600);
+      </script>";
 
 }
 else
